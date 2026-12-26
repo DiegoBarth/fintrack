@@ -81,7 +81,7 @@ describe('Layout', () => {
       </Layout>
     )
 
-    const btn = screen.getByRole('button', { name: /logout/i })
+    const btn = screen.getByRole('button', { name: /sair/i })
     fireEvent.click(btn)
 
     expect(onLogout).toHaveBeenCalledTimes(1)
@@ -114,24 +114,20 @@ describe('Layout', () => {
       </Layout>
     )
 
-    // We assert by checking presence of header height class
     const header = screen.getByRole('heading').closest('header')
-    expect(header?.className).toContain('h-[150px]')
+    expect(header).toBeTruthy()
+    expect(header?.className ?? '').not.toContain('bg-gradient')
   })
 
   describe('Period filters', () => {
-    it('should render skeleton before filters appear', () => {
-      // Force RAF to NOT run automatically
-      vi.spyOn(window, 'requestAnimationFrame').mockImplementation(() => 1)
-
+    it('should render filters together with the header', () => {
       renderWithPeriod(
         <Layout title="Title" showPeriodoFilters>
           <div />
         </Layout>
       )
 
-      // Skeleton placeholder
-      expect(screen.getByRole('status')).toBeInTheDocument()
+      expect(screen.getByTestId('period-filters')).toBeInTheDocument()
     })
 
     it('should render PeriodFilters after animation frame', async () => {
@@ -170,8 +166,7 @@ describe('Layout', () => {
 
     const backButton = screen.getByRole('button', { name: /voltar/i })
 
-    // ensure colored header styles are applied
-    expect(backButton.className).toContain('border-gray-600/40')
+    expect(backButton.className).toContain('border-border')
   })
 
   it('should render back button with default styles when headerVariant is not provided', () => {
@@ -185,8 +180,7 @@ describe('Layout', () => {
 
     const backButton = screen.getByRole('button', { name: /voltar/i })
 
-    // ensure default styles are applied
-    expect(backButton.className).toContain('border-gray-300')
+    expect(backButton.className).toContain('border-border')
   })
 
   it('should apply colored subtitle styles when headerVariant is provided', () => {
@@ -202,7 +196,6 @@ describe('Layout', () => {
 
     const subtitle = screen.getByText('Period info')
 
-    // ensures TRUE branch of hasColoredHeader subtitle styles
-    expect(subtitle).toHaveClass('text-gray-700')
+    expect(subtitle).toHaveClass('text-muted-foreground')
   })
 })

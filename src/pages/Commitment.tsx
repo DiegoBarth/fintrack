@@ -9,9 +9,7 @@ import { usePeriod } from '@/contexts/PeriodContext';
 import { useCommitment } from '@/hooks/useCommitment';
 import { Layout } from '@/components/layout/Layout';
 import { numberToCurrency } from '@/utils/formatters';
-import { format } from 'date-fns/format';
-import { ptBR } from 'date-fns/locale/pt-BR';
-import { Plus, Wallet, AlertCircle } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import type { Commitment } from '@/types/Commitment';
 
 const AddCommitmentModal = lazy(() => import('@/components/commitments/AddCommitmentModal'))
@@ -96,25 +94,30 @@ export default function Commitment() {
 
   return (
     <Layout title="Compromissos" onBack={handleBack} showPeriodoFilters headerVariant="commitment">
-      <div className="space-y-4 pb-20">
+      <div className="space-y-4">
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-foreground px-3 py-2 text-sm font-medium text-background"
+            aria-label="Novo compromisso"
+          >
+            <Plus className="h-4 w-4" />
+            Novo compromisso
+          </button>
+        </div>
 
-        <div className="grid grid-cols-2 gap-3 bit-cards-wrapper">
-          <div className="flex flex-col justify-between p-3.5 rounded-xl border border-border bg-card text-card-foreground shadow-sm">
-            <div className="flex items-center justify-between gap-2 text-muted-foreground mb-1">
-              <span className="text-xs font-medium tracking-tight">Total Geral</span>
-              <Wallet className="h-3.5 w-3.5" />
-            </div>
-            <p className="text-lg font-bold tracking-tight text-foreground truncate">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-2xl border border-border bg-card px-4 py-3.5">
+            <p className="text-xs text-muted-foreground">Total</p>
+            <p className="mt-1 truncate text-lg font-semibold tabular-nums text-foreground">
               {numberToCurrency(totalAmount)}
             </p>
           </div>
 
-          <div className="flex flex-col justify-between p-3.5 rounded-xl border border-amber-500/20 bg-amber-500/5 text-card-foreground shadow-sm">
-            <div className="flex items-center justify-between gap-2 text-amber-600 dark:text-amber-400 mb-1">
-              <span className="text-xs font-medium tracking-tight">A Pagar</span>
-              <AlertCircle className="h-3.5 w-3.5" />
-            </div>
-            <p className="text-lg font-bold tracking-tight text-amber-700 dark:text-amber-400 truncate">
+          <div className="rounded-2xl border border-border bg-card px-4 py-3.5">
+            <p className="text-xs text-muted-foreground">A pagar</p>
+            <p className="mt-1 truncate text-lg font-semibold tabular-nums text-foreground">
               {numberToCurrency(pendingAmount)}
             </p>
           </div>
@@ -149,15 +152,6 @@ export default function Commitment() {
           showStatementInGroupHeaders={!cardFilter}
         />
       </div>
-
-      <button
-        type="button"
-        onClick={() => setModalOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-amber-600 text-white shadow-lg transition-all hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-600 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
-        aria-label="Novo compromisso"
-      >
-        <Plus className="h-7 w-7" />
-      </button>
 
       {modalIsOpen && (
         <Suspense fallback={null}>

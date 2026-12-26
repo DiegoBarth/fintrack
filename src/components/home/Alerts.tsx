@@ -17,35 +17,25 @@ const PayCardAlertModal = lazy(() =>
 
 interface AlertCardProps {
    title: string;
-   gradientFrom: string;
-   gradientTo: string;
+   tone: string;
    onClick?: () => void;
 }
 
-function AlertCard({ title, gradientFrom, gradientTo, onClick }: AlertCardProps) {
+function AlertCard({ title, tone, onClick }: AlertCardProps) {
    return (
       <button
          onClick={onClick}
-         className="
-            w-full text-left
-            rounded-xl p-2 text-white
-            flex items-center justify-between
-            gap-2
-            active:scale-[0.98] 
-            hover:scale-105 
-            hover:shadow-lg
-            transition-all 
-            duration-200
-            group"
-         style={{
-            background: `linear-gradient(135deg, ${gradientFrom} 0%, ${gradientTo} 100%)`,
-         }}
+         className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-card px-3.5 py-3 text-left"
+         style={{ boxShadow: `inset 3px 0 0 ${tone}` }}
       >
-         <h3 className="text-sm font-medium text-white/90 truncate group-hover:text-white">
-            {title}
-         </h3>
+         <span className="flex min-w-0 items-center gap-2">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: tone }} />
+            <h3 className="truncate text-sm font-medium text-foreground">
+               {title}
+            </h3>
+         </span>
 
-         <span className="text-xs opacity-80 whitespace-nowrap group-hover:opacity-100 group-hover:font-medium transition-all">
+         <span className="whitespace-nowrap text-xs text-muted-foreground">
             Ver detalhes
          </span>
       </button>
@@ -124,24 +114,21 @@ export default function Alerts() {
             {overdueDisplayItems.length > 0 && (
                <AlertCard
                   title={`${overdueDisplayItems.length} ${pluralize(overdueDisplayItems.length, "conta vencida", "contas vencidas")}`}
-                  gradientFrom="#b91c1c"
-                  gradientTo="#dc2626"
+                  tone="#9f2d2d"
                   onClick={() => setOpenType("overdue")}
                />
             )}
             {todayDisplayItems.length > 0 && (
                <AlertCard
                   title={`${todayDisplayItems.length} ${pluralize(todayDisplayItems.length, "conta vencendo hoje", "contas vencendo hoje")}`}
-                  gradientFrom="#ea580c"
-                  gradientTo="#fb923c"
+                  tone="#92400e"
                   onClick={() => setOpenType("today")}
                />
             )}
             {weekDisplayItems.length > 0 && (
                <AlertCard
                   title={`${weekDisplayItems.length} ${pluralize(weekDisplayItems.length, "conta vencendo essa semana", "contas vencendo essa semana")}`}
-                  gradientFrom="#0891b2"
-                  gradientTo="#22d3ee"
+                  tone="#44403c"
                   onClick={() => setOpenType("week")}
                />
             )}

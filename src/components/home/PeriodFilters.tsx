@@ -58,7 +58,7 @@ export function PeriodFilters({
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            className="justify-between gap-2 rounded-full border-border bg-background px-4"
+            className="h-10 justify-between gap-2 rounded-full border-border bg-card px-4 shadow-none"
           >
             {currentMonthLabel}
             <ChevronDown className="h-4 w-4" />
@@ -78,7 +78,7 @@ export function PeriodFilters({
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
-            className="justify-between gap-2 rounded-full border-border bg-background px-4"
+            className="h-10 justify-between gap-2 rounded-full border-border bg-card px-4 shadow-none"
           >
             {year}
             <ChevronDown className="h-4 w-4" />

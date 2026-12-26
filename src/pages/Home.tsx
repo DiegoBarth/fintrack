@@ -43,9 +43,9 @@ export default function Home({ onLogout }: Props) {
           <ThemeToggle />
         </div>
       }
-      containerClassName="max-w-4xl"
+      containerClassName="max-w-lg"
     >
-      <div className="pb-48">
+      <div className="pb-36">
         {/* Alerts */}
         <section className="mb-4">
           <Suspense fallback={<Skeleton className="h-20 w-full rounded-md" />}>
@@ -60,8 +60,8 @@ export default function Home({ onLogout }: Props) {
         </section>
       </div>
 
-      <section className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 shadow-lg z-10">
-        <div className="max-w-4xl mx-auto px-4">
+      <section className="fixed bottom-0 left-0 right-0 z-10 border-t border-border bg-card/95 backdrop-blur-md">
+        <div className="mx-auto max-w-lg px-3">
           <Suspense fallback={<Skeleton className="h-20 w-full rounded-md" />}>
             <QuickActions />
           </Suspense>

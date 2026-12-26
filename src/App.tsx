@@ -27,6 +27,8 @@ function App() {
   const toast = useToast();
   const [queryClient] = useState(createQueryClient);
   const [userEmail, setUserEmail] = useState<string | null>(() => {
+    if (import.meta.env.VITE_PREVIEW === 'true') return 'preview@local';
+
     const saved = localStorage.getItem("user_email");
     const savedTime = Number(localStorage.getItem("login_time") || 0);
 

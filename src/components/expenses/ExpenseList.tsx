@@ -33,16 +33,16 @@ export const ExpenseList = memo(function ExpenseList({ expenses, onSelect }: Pro
       <ListItemHeaderMobile
         title={expense.description}
         right={
-          <span className="text-red-600 dark:text-red-400">
+          <span className="font-medium tabular-nums text-foreground">
             {numberToCurrency(expense.amount)}
           </span>
         }
       />
 
       <ListItemFooterMobile
-        left={<span className="text-green-700 dark:text-green-400">Pago em {expense.paymentDate}</span>}
+        left={<span>Pago em {expense.paymentDate}</span>}
         right={
-          <span className="text-green-700 dark:text-green-400 font-medium">
+          <span className="font-medium">
             {expense.category}
           </span>
         }
@@ -63,11 +63,11 @@ export const ExpenseList = memo(function ExpenseList({ expenses, onSelect }: Pro
       </ListColMuted>
 
       <ListColMuted span={2}>
-        <span className="text-green-700 dark:text-green-400">Pago em {expense.paymentDate}</span>
+        <span>Pago em {expense.paymentDate}</span>
       </ListColMuted>
 
       <ListColValue>
-        <span className="text-red-600 dark:text-red-400 font-semibold">
+        <span className="font-medium tabular-nums text-foreground">
           {numberToCurrency(expense.amount)}
         </span>
       </ListColValue>

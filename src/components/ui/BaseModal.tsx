@@ -68,7 +68,7 @@ export function BaseModal({
          {/* Container com focus trap */}
          <div
             ref={trapRef}
-            className="relative w-full md:w-[400px] max-h-[90vh] bg-white dark:bg-gray-800 rounded-t-2xl md:rounded-2xl flex flex-col"
+            className="relative flex max-h-[90vh] w-full flex-col border border-border bg-card md:w-[400px]"
          >
             {/* Header */}
             {title && (
@@ -94,17 +94,7 @@ export function BaseModal({
                   onClick={onClose}
                   disabled={isLoading}
                   aria-label="Cancelar e fechar modal"
-                  className={`
-                     flex-1 rounded-lg p-2 text-sm font-medium
-                     border border-gray-600
-                     text-gray-300
-                     bg-gray-800
-                     hover:bg-gray-700
-                     hover:scale-105 transition-all duration-200
-                     transition-all duration-200
-                     active:scale-[0.98]
-                     disabled:opacity-50 disabled:cursor-not-allowed
-                  `}
+                  className="flex-1 border border-border bg-card p-2 text-sm font-medium text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
                >
                   Cancelar
                </button>
@@ -115,16 +105,7 @@ export function BaseModal({
                      type="button"
                      disabled={isLoading}
                      aria-label="Excluir registro permanentemente"
-                     className={`
-                        flex-1 rounded-lg p-2 text-sm font-medium
-                        bg-rose-600
-                        hover:bg-rose-700
-                        hover:scale-105 transition-all duration-200
-                        text-white
-                        transition-all duration-200
-                        active:scale-[0.98]
-                        disabled:opacity-50 disabled:cursor-not-allowed
-                     `}
+                     className="flex-1 bg-destructive p-2 text-sm font-medium text-destructive-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                      {isLoading && loadingText === 'Excluindo...' ? 'Excluindo...' : 'Excluir'}
                   </button>
@@ -136,17 +117,7 @@ export function BaseModal({
                      aria-label={type === 'create' ? 'Salvar novo registro' : 'Salvar alterações'}
                      type="button"
                      disabled={isLoading}
-                     className={`
-                        flex-1 rounded-lg p-2 text-sm font-medium
-                        bg-emerald-600
-                        hover:bg-emerald-700
-                        hover:scale-105 transition-all duration-200
-                        text-white
-                        shadow-md shadow-emerald-900/20
-                        transition-all duration-200
-                        active:scale-[0.98]
-                        disabled:opacity-50 disabled:cursor-not-allowed
-                     `}
+                     className="flex-1 bg-foreground p-2 text-sm font-medium text-background hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                      {isLoading && loadingText !== 'Excluindo...' ? loadingText : 'Salvar'}
                   </button>

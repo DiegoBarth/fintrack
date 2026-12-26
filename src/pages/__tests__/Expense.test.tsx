@@ -133,8 +133,8 @@ describe('Expense', () => {
         <Expense />
       </MemoryRouter>
     )
-    expect(screen.getByTestId('subtitle')).toBeInTheDocument()
-    expect(screen.getByTestId('subtitle').textContent).toMatch(/Total:/)
+    expect(screen.getByText('Total')).toBeInTheDocument()
+    expect(screen.getByText('R$ 100,00')).toBeInTheDocument()
   })
 
   it('opens AddExpenseModal when Novo gasto button is clicked', async () => {

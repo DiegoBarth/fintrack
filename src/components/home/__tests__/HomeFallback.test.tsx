@@ -24,7 +24,7 @@ describe('HomeFallback', () => {
 
   it('renders Resumo do Mês section', () => {
     render(<HomeFallback />)
-    expect(screen.getByRole('heading', { name: 'Resumo do Mês' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Resumo do mês' })).toBeInTheDocument()
   })
 
   it('renders theme toggle in header', () => {
@@ -36,8 +36,7 @@ describe('HomeFallback', () => {
     const { container } = render(<HomeFallback />)
     const grid = container.querySelector('.grid')
     expect(grid).toBeInTheDocument()
-    const cards = container.querySelectorAll('[style*="border"]')
-    expect(cards.length).toBeGreaterThanOrEqual(5)
+    expect(container.querySelectorAll('.h-6').length).toBeGreaterThanOrEqual(5)
   })
 
   it('passes onLogout to Layout when provided', () => {

@@ -2,7 +2,7 @@ import ReactMarkdown from 'react-markdown';
 import { useState, useRef, useEffect } from 'react';
 import { askGeminiAdvisor } from '@/api/endpoints/home';
 import { Button } from '@/components/ui/Button';
-import { Sparkles, Loader2, Send, X, RefreshCw } from 'lucide-react';
+import { Loader2, Send, X, RefreshCw, Sparkles } from 'lucide-react';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -76,35 +76,26 @@ export default function GeminiAdvisor() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="p-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-blue-500 dark:text-blue-400 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm transition-all relative group"
-        title="Consultor Fintrack AI"
-        aria-label="Abrir Consultor AI"
+        className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card text-sky-500 dark:text-sky-400"
+        title="Consultor"
+        aria-label="Abrir consultor"
       >
         <Sparkles className="h-[18px] w-[18px]" />
-
-        <span className="absolute top-full right-0 mt-2 hidden group-hover:block bg-gray-900 text-white text-[11px] px-2 py-1 rounded shadow-md whitespace-nowrap z-50">
-          Fintrack AI
-        </span>
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4 bg-black/40">
           <div
-            className="bg-gray-50 dark:bg-gray-950 w-full max-w-lg h-[80vh] max-h-[600px] rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 flex flex-col overflow-hidden animate-scale-up"
+            className="flex h-[80vh] max-h-[600px] w-full max-w-lg flex-col overflow-hidden border border-border bg-card"
             role="dialog"
             aria-modal="true"
           >
-            <div className="p-4 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-blue-500 rounded-lg text-white">
-                  <Sparkles className="h-4 w-4" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-sm text-gray-900 dark:text-gray-100">
-                    Fintrack AI — Consultor de Gastos
-                  </h3>
-                  <p className="text-[11px] text-gray-500 dark:text-gray-400">Online e pronto para ajudar</p>
-                </div>
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Consultor
+                </h3>
+                <p className="text-xs text-muted-foreground">Perguntas sobre o mês</p>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
@@ -116,12 +107,9 @@ export default function GeminiAdvisor() {
 
             <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar relative">
               {messages.length === 0 && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-gray-500 dark:text-gray-400 space-y-2 pointer-events-none">
-                  <div className="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-full text-blue-500">
-                    <Sparkles className="h-6 w-6" />
-                  </div>
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Como posso ajudar suas finanças hoje?</p>
-                  <p className="text-xs max-w-xs">Você pode perguntar sobre metas de economia, análise de gastos ou viabilidade de compras.</p>
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                  <p className="text-sm text-foreground">Pergunte sobre o que ainda cabe neste mês.</p>
+                  <p className="mt-1 max-w-xs text-xs text-muted-foreground">A resposta usa os lançamentos da planilha quando ela está conectada.</p>
                 </div>
               )}
 
@@ -137,9 +125,9 @@ export default function GeminiAdvisor() {
                   >
                     <div className={`flex items-center gap-2 max-w-[85%] ${isUserMsg ? 'flex-row-reverse' : 'flex-row'}`}>
                       <div
-                        className={`p-3 rounded-xl text-sm leading-relaxed shadow-sm ${isUserMsg
-                          ? 'bg-blue-600 text-white rounded-br-none'
-                          : 'bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 border border-gray-100 dark:border-gray-800/60 rounded-bl-none'
+                        className={`p-3 text-sm leading-relaxed ${isUserMsg
+                          ? 'bg-foreground text-background'
+                          : 'border border-border bg-background text-foreground'
                           }`}
                       >
                         {isUserMsg ? (
@@ -175,8 +163,8 @@ export default function GeminiAdvisor() {
               {loading && (
                 <div className="flex justify-start">
                   <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800/60 p-3 rounded-xl rounded-bl-none flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 shadow-sm">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-500" />
-                    <span>Analisando suas finanças...</span>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <span>Consultando...</span>
                   </div>
                 </div>
               )}
@@ -194,7 +182,7 @@ export default function GeminiAdvisor() {
                 type="text"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                placeholder="Ex: Quero comprar um item de R$ 800, meu orçamento aguenta?"
+                placeholder="Ex.: uma compra de R$ 800 cabe neste mês?"
                 disabled={loading}
                 className="flex-1 min-w-0 bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-700 rounded-xl px-3 py-2 text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-60"
               />

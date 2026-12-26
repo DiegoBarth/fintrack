@@ -24,37 +24,33 @@ export function SummaryCard({
   subtitle
 }: SummaryCardProps) {
   const hasSubtitle = Boolean(subtitle)
-  /** Mobile: shorter cards; desktop (md+): fixed height so all summary cards align. */
-  const sizeClasses = hasSubtitle
-    ? 'min-h-[68px] items-start md:h-[100px] md:min-h-[100px] md:items-center'
-    : 'h-[68px] items-center md:h-[100px] md:min-h-[100px]'
 
   return (
     <div className="summary-card">
       <div
-        className={`flex justify-between rounded-xl bg-white dark:bg-gray-800 p-3 md:p-5 shadow-sm transition-shadow hover:shadow-lg border border-gray-100 dark:border-gray-700 ${sizeClasses}`}
+        className={`flex justify-between border border-border bg-card px-4 py-3 ${hasSubtitle ? 'items-start' : 'items-center'}`}
         style={{ borderLeft: `5px solid ${color}` }}
       >
-        <div className={`flex gap-2.5 md:gap-4 ${hasSubtitle ? 'items-start pt-0.5 md:items-center md:pt-0' : 'items-center'}`}>
+        <div className={`flex min-w-0 gap-3 ${hasSubtitle ? 'items-start' : 'items-center'}`}>
           {icon && (
             <div
-              className="flex h-9 w-9 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-lg"
-              style={{ backgroundColor: `${color}20` }}
+              className="flex h-9 w-9 shrink-0 items-center justify-center"
+              style={{ backgroundColor: `${color}14` }}
             >
-              <span className="scale-90 md:scale-100" style={{ color: color }}>{icon}</span>
+              <span style={{ color: color }}>{icon}</span>
             </div>
           )}
           <div className="min-w-0">
-            <p className="text-[11px] md:text-sm text-muted-foreground font-medium leading-tight">{title}</p>
+            <p className="text-xs font-medium text-muted-foreground">{title}</p>
             {isLoading ? (
-              <Skeleton className="h-6 md:h-8 w-24 md:w-32 rounded-md mt-0.5" />
+              <Skeleton className="mt-1 h-6 w-28 rounded-md" />
             ) : (
               <>
-                <p className="text-lg md:text-2xl font-bold leading-tight" style={{ color: color }}>
+                <p className="text-lg font-semibold tabular-nums leading-tight" style={{ color: color }}>
                   {numberToCurrency(amount)}
                 </p>
                 {subtitle && (
-                  <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2 md:leading-snug">{subtitle}</p>
+                  <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{subtitle}</p>
                 )}
               </>
             )}

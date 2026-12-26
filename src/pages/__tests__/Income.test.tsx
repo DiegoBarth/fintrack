@@ -135,8 +135,8 @@ describe('Income', () => {
         <Income />
       </MemoryRouter>
     )
-    expect(screen.getByTestId('subtitle')).toBeInTheDocument()
-    expect(screen.getByTestId('subtitle').textContent).toMatch(/Total:/)
+    expect(screen.getByText('Total')).toBeInTheDocument()
+    expect(screen.getByText('R$ 1.000,00')).toBeInTheDocument()
   })
 
   it('opens AddIncomeModal when Nova receita button is clicked', async () => {

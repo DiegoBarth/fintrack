@@ -6,8 +6,6 @@ import { usePeriod } from '@/contexts/PeriodContext'
 import { useExpense } from '@/hooks/useExpense'
 import { Layout } from '@/components/layout/Layout'
 import { numberToCurrency } from '@/utils/formatters'
-import { format } from 'date-fns/format'
-import { ptBR } from 'date-fns/locale/pt-BR'
 import { Plus } from 'lucide-react'
 import type { Expense } from '@/types/Expense'
 
@@ -37,30 +35,32 @@ export default function Expense() {
 
   return (
     <Layout title="Gastos" onBack={handleBack} showPeriodoFilters headerVariant="expense">
-      <div className="pb-20">
-        {totalAmount > 0 && (
-          <h2 className="text-sm font-semibold text-muted-foreground mb-4 px-0.5 flex flex-wrap items-baseline justify-between gap-2">
-            <span>Total de Gastos</span>
-            <span className="font-bold text-foreground text-base">
-              {numberToCurrency(totalAmount)}
-            </span>
-          </h2>
-        )}
+      <div>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          {totalAmount > 0 ? (
+            <h2 className="flex flex-wrap items-baseline gap-2 text-sm text-muted-foreground">
+              <span>Total</span>
+              <span className="font-semibold tabular-nums text-foreground">
+                {numberToCurrency(totalAmount)}
+              </span>
+            </h2>
+          ) : <span />}
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-foreground px-3 py-2 text-sm font-medium text-background"
+            aria-label="Novo gasto"
+          >
+            <Plus className="h-4 w-4" />
+            Novo gasto
+          </button>
+        </div>
 
         <ExpenseList
           expenses={expenses}
           onSelect={setExpenseSelected}
         />
       </div>
-
-      <button
-        type="button"
-        onClick={() => setModalOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white shadow-lg transition-all hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
-        aria-label="Novo gasto"
-      >
-        <Plus className="h-7 w-7" />
-      </button>
 
       {modalIsOpen && (
         <Suspense fallback={null}>

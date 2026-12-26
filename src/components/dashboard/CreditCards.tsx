@@ -12,6 +12,7 @@ export default function CreditCards({ cards }: Props) {
   const [active, setActive] = useState(0)
   const [startX, setStartX] = useState<number | null>(null)
   const [isDragging, setIsDragging] = useState(false)
+  const [hiddenImages, setHiddenImages] = useState<Record<string, boolean>>({})
 
   if (!cards.length) return null
 
@@ -70,7 +71,7 @@ export default function CreditCards({ cards }: Props) {
   }
 
   return (
-    <section className="relative mt-2 h-[420px] sm:h-[460px] overflow-hidden select-none">
+    <section className="relative mt-2 h-[300px] select-none overflow-hidden sm:h-[320px]">
       <div className="flex items-center justify-between mb-4 px-4">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Cartões</h2>
         <div className="flex items-center gap-2">
@@ -98,18 +99,27 @@ export default function CreditCards({ cards }: Props) {
                      absolute left-1/2 
                      top-6 sm:top-10
                      w-[75%] sm:w-80
-                     rounded-xl bg-white dark:bg-zinc-900 p-4
-                     shadow-2xl
+                     border border-border bg-card p-4
                      transition-all duration-500 ease-out
                      ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}
                   `}
             style={getStyle(index)}
             onClick={() => !isDragging && setActive(index)}
           >
+            {hiddenImages[c.cardName] && (
+              <div className="mb-3 flex h-16 items-end bg-foreground px-3 py-2 text-background">
+                <span className="text-sm tracking-wide">{c.cardName}</span>
+              </div>
+            )}
             <img
               src={`${BASE_PATH}cards/${c.image}.jpg`}
               alt={c.cardName}
-              className="mb-3 h-32 sm:h-44 w-full rounded-lg object-contain pointer-events-none bg-white dark:bg-zinc-900"
+              className={
+                hiddenImages[c.cardName]
+                  ? 'sr-only'
+                  : 'pointer-events-none mb-3 h-24 w-full bg-muted object-contain sm:h-28'
+              }
+              onError={() => setHiddenImages((current) => ({ ...current, [c.cardName]: true }))}
             />
 
             <h3 className="text-gray-900 dark:text-gray-100 font-semibold text-lg">{c.cardName}</h3>
@@ -123,7 +133,7 @@ export default function CreditCards({ cards }: Props) {
               </div>
               <div className="flex justify-between pt-1">
                 <span className="text-gray-900 dark:text-gray-100">Disponível:</span>
-                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+                <span className="font-medium text-foreground">
                   {numberToCurrency(c.availableLimit)}
                 </span>
               </div>
@@ -136,18 +146,14 @@ export default function CreditCards({ cards }: Props) {
         <button
           onClick={() => setActive(a => Math.max(0, a - 1))}
           disabled={active === 0}
-          className="absolute top-1/2 left-10 -translate-y-1/2 z-50 bg-white/90 dark:bg-gray-800/90 p-3 rounded-full
-                  shadow-xl hover:bg-white dark:hover:bg-gray-700 hover:scale-110 disabled:opacity-0
-                  disabled:pointer-events-none transition-all duration-200"
+          className="absolute top-1/2 left-10 z-50 -translate-y-1/2 border border-border bg-card p-2 hover:bg-muted disabled:pointer-events-none disabled:opacity-0"
         >
           <ChevronLeft className="w-6 h-6 text-gray-700 dark:text-gray-200" />
         </button>
         <button
           onClick={() => setActive(a => Math.min(cards.length - 1, a + 1))}
           disabled={active === cards.length - 1}
-          className="absolute top-1/2 right-10 -translate-y-1/2 z-50 bg-white/90 dark:bg-gray-800/90 p-3 rounded-full
-                  shadow-xl hover:bg-white dark:hover:bg-gray-700 hover:scale-110 disabled:opacity-0
-                  disabled:pointer-events-none transition-all duration-200"
+          className="absolute top-1/2 right-10 z-50 -translate-y-1/2 border border-border bg-card p-2 hover:bg-muted disabled:pointer-events-none disabled:opacity-0"
         >
           <ChevronRight className="w-6 h-6 text-gray-700 dark:text-gray-200" />
         </button>
@@ -163,8 +169,8 @@ export default function CreditCards({ cards }: Props) {
           >
             <span
               className={`block h-2 rounded-full transition-all duration-300 ${i === active
-                ? 'w-6 bg-blue-600 dark:bg-blue-500'
-                : 'w-2 bg-gray-300 dark:bg-gray-600'
+                ? 'w-6 bg-foreground'
+                : 'w-2 bg-border'
                 }`}
             />
           </button>

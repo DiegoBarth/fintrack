@@ -2,43 +2,17 @@ import { Layout } from '@/components/layout/Layout'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Skeleton } from '@/components/ui/Skeleton'
 
-const SUMMARY_CARD_COLORS = ['#3b82f6', '#ef4444', '#b45309', '#6366f1', '#15803d'] as const
-
-function SummaryCardSkeleton({ color }: { color: string }) {
+function MetricSkeleton({ accent }: { accent: string }) {
   return (
     <div
-      className="h-[68px] md:h-[100px] animate-summary-card flex items-center justify-between rounded-xl
-        bg-white dark:bg-gray-800 p-3 md:p-5 shadow-sm border border-gray-100 dark:border-gray-700"
-      style={{ borderLeft: `5px solid ${color}` }}
+      className="flex items-center justify-between rounded-2xl border border-border bg-card px-3.5 py-3.5"
+      style={{ boxShadow: `inset 3px 0 0 ${accent}` }}
     >
-      <div className="flex items-center gap-2.5 md:gap-4">
-        <div
-          className="flex h-9 w-9 md:h-12 md:w-12 items-center justify-center rounded-lg shrink-0"
-          style={{ backgroundColor: `${color}20` }}
-        >
-          <Skeleton className="h-4 w-4 md:h-6 md:w-6 rounded" />
-        </div>
-        <div className="space-y-1.5 md:space-y-2 min-w-0">
-          <Skeleton className="h-3 w-14 md:w-24 rounded-md" />
-          <Skeleton className="h-6 md:h-8 w-24 md:w-32 rounded-md" />
-        </div>
+      <div className="flex items-center gap-3">
+        <Skeleton className="h-9 w-9 rounded-xl" />
+        <Skeleton className="h-4 w-20" />
       </div>
-    </div>
-  )
-}
-
-function QuickActionsSkeleton() {
-  return (
-    <div className="py-1 px-6 h-32 bg-white dark:bg-gray-800 rounded-lg">
-      <Skeleton className="h-4 w-24 rounded-md mb-3" />
-      <div className="grid grid-cols-4 gap-4">
-        {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="flex flex-col items-center gap-2 p-3">
-            <Skeleton className="h-12 w-12 rounded-full shrink-0" />
-            <Skeleton className="h-3 w-14 rounded-md" />
-          </div>
-        ))}
-      </div>
+      <Skeleton className="h-6 w-24" />
     </div>
   )
 }
@@ -54,26 +28,23 @@ export function HomeFallback({ onLogout }: HomeFallbackProps) {
       showPeriodoFilters
       onLogout={onLogout}
       headerSlot={<ThemeToggle />}
-      containerClassName="max-w-4xl"
+      containerClassName="max-w-lg"
     >
-      <div className="pb-48">
-        <div className="border-t border-gray-200 dark:border-gray-700 my-4" />
-        <section>
-          <h2 className="text-base md:text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
-            Resumo do Mês
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 overflow-y-auto max-h-[min(65vh,500px)] pr-1">
-            {SUMMARY_CARD_COLORS.map((color) => (
-              <SummaryCardSkeleton key={color} color={color} />
-            ))}
-          </div>
-        </section>
-      </div>
-      <section className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 shadow-lg z-10">
-        <div className="max-w-4xl mx-auto px-4 py-4">
-          <QuickActionsSkeleton />
+      <div className="space-y-3 pb-36">
+        <div className="rounded-2xl border border-border bg-card px-5 py-5">
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="mt-3 h-10 w-40" />
+          <Skeleton className="mt-4 h-4 w-full" />
         </div>
-      </section>
+        <h2 className="px-1 pt-1 text-sm font-medium text-foreground">Resumo do mês</h2>
+        <div className="grid gap-2.5">
+          <MetricSkeleton accent="#3b82f6" />
+          <MetricSkeleton accent="#ef4444" />
+          <MetricSkeleton accent="#f59e0b" />
+          <MetricSkeleton accent="#818cf8" />
+          <MetricSkeleton accent="#34d399" />
+        </div>
+      </div>
     </Layout>
   )
 }

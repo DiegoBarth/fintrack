@@ -61,73 +61,36 @@ export default function TopCategories({ categories }: TopCategoriesProps) {
     [categories]
   )
 
-  const getStyles = (value: number, max: number) => {
-    const percentage = (value / max) * 100
-    if (percentage > 70) return {
-      bar: 'bg-red-500 dark:bg-red-600',
-      text: 'text-red-700 dark:text-red-400',
-      bg: 'bg-red-100 dark:bg-red-900/30',
-      icon: 'text-red-500'
-    }
-
-    if (percentage > 40) return {
-      bar: 'bg-orange-500 dark:bg-orange-600',
-      text: 'text-orange-700 dark:text-orange-400',
-      bg: 'bg-orange-100 dark:bg-orange-900/30',
-      icon: 'text-orange-500'
-    }
-
-    if (percentage > 20) return {
-      bar: 'bg-amber-500 dark:bg-amber-600',
-      text: 'text-amber-700 dark:text-amber-400',
-      bg: 'bg-amber-100 dark:bg-amber-900/30',
-      icon: 'text-amber-500'
-    }
-
-    return {
-      bar: 'bg-slate-400',
-      text: 'text-slate-600 dark:text-slate-400',
-      bg: 'bg-slate-100 dark:bg-slate-700/30',
-      icon: 'text-slate-400'
-    }
-  }
-
   if (!categories.length) return null
 
   return (
-    <section
-      className="
-        rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm h-full flex flex-col
-        opacity-0 translate-y-4
-        animate-[fadeUp_.4s_ease-out_forwards]
-      ">
-      <h2 className="mb-6 text-lg font-semibold text-gray-900 dark:text-gray-100">
+    <section className="flex h-full flex-col rounded-2xl border border-border bg-card p-5">
+      <h2 className="mb-6 text-lg font-semibold text-foreground">
         Top Categorias
       </h2>
-      <div className="space-y-4 flex-1 overflow-y-auto pr-1 custom-scrollbar">
-        {categories.map((item, index) => {
+      <div className="custom-scrollbar flex-1 space-y-4 overflow-y-auto pr-1">
+        {categories.map((item) => {
           const IconComponent = categoryIcons[item.category] || Wallet
-          const percentage = (item.total / maxAmount) * 100
-          const styles = getStyles(item.total, maxAmount)
+          const percentage = maxAmount ? (item.total / maxAmount) * 100 : 0
 
           return (
             <section key={item.category} className="flex items-center gap-3">
-              <div className={`p-2 rounded-lg ${styles.bg}`}>
-                <IconComponent className={`w-4 h-4 ${styles.icon}`} />
-              </div>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500 dark:text-blue-400">
+                <IconComponent className="h-4 w-4" />
+              </span>
 
-              <div className="flex-1 min-w-0">
-                <div className="flex justify-between items-baseline mb-1">
-                  <span className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
+              <div className="min-w-0 flex-1">
+                <div className="mb-1 flex items-baseline justify-between">
+                  <span className="truncate text-sm text-foreground">
                     {item.category}
                   </span>
-                  <span className={`text-sm font-semibold ml-2 ${styles.text}`}>
+                  <span className="ml-2 text-sm font-medium tabular-nums text-foreground">
                     {numberToCurrency(item.total)}
                   </span>
                 </div>
-                <div className="h-2 rounded-full bg-gray-200 dark:bg-gray-700">
-                  <section
-                    className={`h-2 rounded-full ${styles.bar}`}
+                <div className="h-1.5 rounded-full bg-muted">
+                  <div
+                    className="h-1.5 rounded-full bg-blue-500"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>

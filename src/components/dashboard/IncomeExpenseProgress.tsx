@@ -24,12 +24,12 @@ export default function IncomeExpenseProgress({ summary }: Props) {
     ? (totalPaidAmount / totalPlannedExpenses) * 100
     : 0
 
-  const IncomesColor = incomePercentage > 100 ? 'bg-emerald-500' : incomePercentage > 80 ? 'bg-emerald-500' : 'bg-amber-500'
-  const ExpensesColor = expensePercentage > 100 ? 'bg-red-600' : expensePercentage > 80 ? 'bg-amber-500' : 'bg-red-500'
+  const IncomesColor = 'bg-blue-500'
+  const ExpensesColor = expensePercentage > 100 ? 'bg-red-500' : 'bg-amber-500'
 
   return (
-    <section className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm">
-      <h2 className="mb-6 text-lg font-semibold text-gray-900 dark:text-gray-100">
+    <section className="rounded-2xl border border-border bg-card p-5">
+      <h2 className="mb-5 text-base font-semibold text-foreground">
         Progresso do período
       </h2>
 
@@ -37,23 +37,20 @@ export default function IncomeExpenseProgress({ summary }: Props) {
         {/* INCOMES */}
         <div>
           <div className="mb-2 flex justify-between items-baseline">
-            <span className="font-medium text-gray-900 dark:text-gray-100">Receitas</span>
+            <span className="font-medium text-foreground">Receitas</span>
             <div className="flex items-center gap-2">
               <span className="text-sm text-muted-foreground dark:text-gray-300">
                 {numberToCurrency(summary.totalReceivedInMonth)} /{' '}
                 {numberToCurrency(summary.totalIncomes)}
               </span>
-              <span className={`text-xs font-semibold ${incomePercentage > 100 ? 'text-red-600 dark:text-red-400' :
-                incomePercentage > 80 ? 'text-emerald-700 dark:text-emerald-400' :
-                  'text-amber-700 dark:text-amber-400'
-                }`}>
+              <span className="text-xs font-medium text-muted-foreground">
                 {incomePercentage.toFixed(1)}%
               </span>
             </div>
           </div>
-          <div className="h-3 rounded-full bg-gray-200 dark:bg-gray-700">
+          <div className="h-2 rounded-full bg-muted">
             <section
-              className={`h-3 rounded-full ${IncomesColor} transition-all`}
+              className={`h-2 rounded-full ${IncomesColor} transition-all`}
               style={{ width: `${Math.min(incomePercentage, 100)}%` }}
             />
           </div>
@@ -65,7 +62,7 @@ export default function IncomeExpenseProgress({ summary }: Props) {
         {/* EXPENSES */}
         <div>
           <div className="mb-2 flex justify-between items-baseline">
-            <span className="font-medium text-gray-900 dark:text-gray-100">Despesas</span>
+            <span className="font-medium text-foreground">Despesas</span>
             <div className="flex items-center gap-2">
               <span className="text-sm text-muted-foreground dark:text-gray-300">
                 {numberToCurrency(
@@ -76,17 +73,14 @@ export default function IncomeExpenseProgress({ summary }: Props) {
                   summary.totalExpenses + summary.totalCommitments
                 )}
               </span>
-              <span className={`text-xs font-semibold ${expensePercentage > 100 ? 'text-red-600 dark:text-red-400' :
-                expensePercentage > 80 ? 'text-amber-700 dark:text-amber-400' :
-                  'text-red-600 dark:text-red-400'
-                }`}>
+              <span className={`text-xs font-medium ${expensePercentage > 100 ? 'text-red-800 dark:text-red-300' : 'text-muted-foreground'}`}>
                 {expensePercentage.toFixed(1)}%
               </span>
             </div>
           </div>
-          <div className="h-3 rounded-full bg-gray-200 dark:bg-gray-700">
+          <div className="h-2 rounded-full bg-muted">
             <section
-              className={`h-3 rounded-full ${ExpensesColor} transition-all`}
+              className={`h-2 rounded-full ${ExpensesColor} transition-all`}
               style={{ width: `${Math.min(expensePercentage, 100)}%` }}
             />
           </div>

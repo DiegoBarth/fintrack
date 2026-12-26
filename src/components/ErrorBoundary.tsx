@@ -77,17 +77,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
       // If an error occurs, renders the fallback UI
       if (this.state.hasError) {
          return (
-            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-red-100">
-               <div className="bg-white rounded-lg shadow-xl p-8 max-w-md text-center">
-                  {/* Visual Icon */}
-                  <div className="text-6xl mb-4">⚠️</div>
-
-                  {/* Titles and description */}
-                  <h1 className="text-2xl font-bold text-red-600 mb-2">
+            <div className="flex min-h-screen items-center justify-center bg-background p-4">
+               <div className="w-full max-w-md border border-border bg-card p-6">
+                  <h1 className="text-lg font-semibold text-foreground">
                      Algo deu errado
                   </h1>
-                  <p className="text-gray-600 mb-4">
-                     Desculpe, ocorreu um erro inesperado. Por favor, tente recarregar a página.
+                  <p className="mb-4 mt-2 text-sm text-muted-foreground">
+                     Ocorreu um erro inesperado. Recarregue a página para continuar.
                   </p>
 
                   {/* Collapsible section with technical details */}

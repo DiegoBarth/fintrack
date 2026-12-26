@@ -40,14 +40,14 @@ export function ThemeToggle() {
         e.stopPropagation()
         handleClick()
       }}
-      className="rounded-md p-2 transition-all duration-200 hover:bg-gray-200 dark:hover:bg-gray-700 hover:scale-110"
+      className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card text-amber-500 dark:text-amber-300"
       aria-label="Alternar tema"
       title={theme === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro'}
     >
       {theme === 'light' ? (
-        <Moon size={20} className="text-gray-600" />
+        <Moon size={16} />
       ) : (
-        <Sun size={20} className="text-yellow-400" />
+        <Sun size={16} />
       )}
     </button>
   )

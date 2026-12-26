@@ -58,7 +58,7 @@ describe('LoginScreen', () => {
 
   it('renders container with centered layout and card styles', () => {
     const { container } = render(<LoginScreen onSuccess={vi.fn()} onError={vi.fn()} />)
-    expect(container.querySelector('.min-h-screen.bg-slate-50')).toBeInTheDocument()
-    expect(container.querySelector('.max-w-sm.bg-white.shadow-lg.rounded-xl')).toBeInTheDocument()
+    expect(container.querySelector('.min-h-screen.bg-background')).toBeInTheDocument()
+    expect(container.querySelector('.max-w-sm.border.bg-card')).toBeInTheDocument()
   })
 })

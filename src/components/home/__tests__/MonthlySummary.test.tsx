@@ -33,7 +33,7 @@ describe('MonthlySummary', () => {
 
   it('renders title Resumo do Mês', () => {
     render(<MonthlySummary />)
-    expect(screen.getByRole('heading', { name: 'Resumo do Mês' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Resumo do mês' })).toBeInTheDocument()
   })
 
   it('renders Entradas card with amount', () => {
@@ -52,8 +52,8 @@ describe('MonthlySummary', () => {
 
   it('renders Saldo Atual and Saldo Final do Mês', () => {
     render(<MonthlySummary />)
-    expect(screen.getByText('Saldo Atual')).toBeInTheDocument()
-    expect(screen.getByText('Saldo Final do Mês')).toBeInTheDocument()
+    expect(screen.getByText('Saldo atual')).toBeInTheDocument()
+    expect(screen.getByText('Saldo final do mês')).toBeInTheDocument()
   })
 
   it('shows current balance from received minus paid', () => {

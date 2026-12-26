@@ -38,13 +38,13 @@ export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props)
                left={
                   <div className="flex flex-col text-xs min-h-[32px] justify-center gap-1">
                      {income.expectedDate && (
-                        <span className="text-blue-700 dark:text-blue-300">
+                        <span>
                            Previsto para {income.expectedDate}
                         </span>
                      )}
 
                      {income.receivedDate ? (
-                        <span className="text-green-700 dark:text-green-300">
+                        <span>
                            Recebido em {income.receivedDate}
                         </span>
                      ) : (
@@ -57,8 +57,8 @@ export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props)
                      <span
                         className={
                            received
-                              ? 'text-green-700 dark:text-green-400 font-medium'
-                              : 'text-blue-700 dark:text-blue-400 font-medium'
+                              ? 'font-medium text-foreground'
+                              : 'font-medium text-muted-foreground'
                         }
                      >
                         {received ? 'Recebido' : 'Em aberto'}
@@ -87,7 +87,7 @@ export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props)
             </ListColDescription>
 
             <ListColMuted span={4}>
-               <span className={received ? 'text-green-700 dark:text-green-300' : 'text-blue-700 dark:text-blue-300'}>
+               <span>
                   {dateText}
                </span>
             </ListColMuted>
@@ -99,8 +99,8 @@ export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props)
                <span
                   className={
                      received
-                        ? 'text-green-700 dark:text-green-400 font-semibold'
-                        : 'text-blue-700 dark:text-blue-400 font-semibold'
+                        ? 'font-medium text-foreground'
+                        : 'font-medium text-muted-foreground'
                   }
                >
                   {received ? 'Recebido' : 'Em aberto'}

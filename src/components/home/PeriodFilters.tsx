@@ -1,15 +1,22 @@
+import { useMemo, useState } from "react"
 import { ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/Button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Skeleton } from "@/components/ui/Skeleton"
 import { useSummary } from "@/hooks/useSummary"
+import { YearChangeModal } from "@/components/home/YearChangeModal"
 
 interface PeriodFiltersProps {
   month: string
   year: number
   onMonthChange: (month: string) => void
   onYearChange: (year: number) => void
+  onPeriodChange?: (month: string, year: number) => void
   className?: string
+}
+
+function isYearWrap(currentMonth: string, nextMonth: string) {
+  return (currentMonth === "12" && nextMonth === "1") || (currentMonth === "1" && nextMonth === "12")
 }
 
 /**
@@ -41,15 +48,53 @@ export function PeriodFilters({
   year,
   onMonthChange,
   onYearChange,
+  onPeriodChange,
   className = ""
 }: PeriodFiltersProps) {
   const { summary, isLoading } = useSummary(month, String(year));
+  const [pendingMonth, setPendingMonth] = useState<string | null>(null)
 
-  const years = summary?.availableYears
-    ?.slice()
-    .sort((a, b) => a - b) ?? [];
+  const years = useMemo(
+    () => summary?.availableYears?.slice().sort((a, b) => a - b) ?? [],
+    [summary?.availableYears]
+  )
+
+  const yearChoices = useMemo(() => {
+    const values = new Set<number>([year - 1, year, year + 1, ...years])
+    return [...values].sort((a, b) => a - b)
+  }, [year, years])
 
   const currentMonthLabel = months.find((m) => m.value === month)?.label || "Ano Inteiro"
+  const pendingMonthLabel = months.find((m) => m.value === pendingMonth)?.label || ""
+
+  function handleMonthSelect(nextMonth: string) {
+    if (nextMonth === month) return
+    if (isYearWrap(month, nextMonth)) {
+      setPendingMonth(nextMonth)
+      return
+    }
+    onMonthChange(nextMonth)
+  }
+
+  function closeYearPrompt() {
+    setPendingMonth(null)
+  }
+
+  function keepCurrentYear() {
+    if (pendingMonth) onMonthChange(pendingMonth)
+    closeYearPrompt()
+  }
+
+  function applyYear(nextYear: number) {
+    if (!pendingMonth) return
+    if (onPeriodChange) {
+      onPeriodChange(pendingMonth, nextYear)
+    } else {
+      onMonthChange(pendingMonth)
+      onYearChange(nextYear)
+    }
+    closeYearPrompt()
+  }
 
   return (
     <div className={`flex gap-2 ${className}`}>
@@ -66,7 +111,7 @@ export function PeriodFilters({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
           {months.map((m) => (
-            <DropdownMenuItem key={m.value} onClick={() => onMonthChange(m.value)}>
+            <DropdownMenuItem key={m.value} onClick={() => handleMonthSelect(m.value)}>
               {m.label}
             </DropdownMenuItem>
           ))}
@@ -100,6 +145,17 @@ export function PeriodFilters({
           )}
         </DropdownMenuContent>
       </DropdownMenu>
+
+      <YearChangeModal
+        isOpen={pendingMonth !== null}
+        currentMonthLabel={currentMonthLabel}
+        currentYear={year}
+        nextMonthLabel={pendingMonthLabel}
+        years={yearChoices}
+        onKeepYear={keepCurrentYear}
+        onSelectYear={applyYear}
+        onClose={closeYearPrompt}
+      />
     </div>
   )
 }

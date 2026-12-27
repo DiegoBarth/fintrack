@@ -30,7 +30,7 @@ export function Layout({
   containerClassName = 'max-w-5xl',
   contentClassName = '',
 }: LayoutProps) {
-  const { month, setMonth, year, setYear } = usePeriod()
+  const { month, setMonth, year, setYear, setPeriod } = usePeriod()
 
   return (
     <div className="min-h-screen bg-background text-foreground" data-header={headerVariant ?? 'default'}>
@@ -73,6 +73,7 @@ export function Layout({
               year={year}
               onMonthChange={setMonth}
               onYearChange={setYear}
+              onPeriodChange={setPeriod}
               className="mt-4"
             />
           ) : null}

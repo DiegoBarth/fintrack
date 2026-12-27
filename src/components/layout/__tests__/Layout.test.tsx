@@ -26,10 +26,12 @@ beforeEach(() => {
 function renderWithPeriod(ui: React.ReactNode) {
   const setMonth = vi.fn()
   const setYear = vi.fn()
+  const setPeriod = vi.fn()
 
   return {
     setMonth,
     setYear,
+    setPeriod,
     ...render(
       <PeriodContext.Provider
         value={{
@@ -37,6 +39,7 @@ function renderWithPeriod(ui: React.ReactNode) {
           year: 2024,
           setMonth,
           setYear,
+          setPeriod,
         }}
       >
         {ui}

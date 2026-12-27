@@ -14,6 +14,7 @@ interface PeriodContextType {
   setMonth: (month: string) => void  // Reactive setter
   year: number                       // Full year (2025)
   setYear: (year: number) => void    // Reactive setter
+  setPeriod: (month: string, year: number) => void
 }
 
 /**
@@ -69,6 +70,11 @@ export function PeriodProvider({ children }: { children: ReactNode }) {
   const [month, setMonth] = useState<string>(initialPeriod.month)
   const [year, setYear] = useState<number>(initialPeriod.year)
 
+  const setPeriod = (nextMonth: string, nextYear: number) => {
+    setMonth(nextMonth)
+    setYear(nextYear)
+  }
+
   // ===== Period Persistence =====
   useEffect(() => {
     sessionStorage.setItem(
@@ -84,7 +90,8 @@ export function PeriodProvider({ children }: { children: ReactNode }) {
       month,
       setMonth,
       year,
-      setYear
+      setYear,
+      setPeriod
     }),
     [month, year]
   )

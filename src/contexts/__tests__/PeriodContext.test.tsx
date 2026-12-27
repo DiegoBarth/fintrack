@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { PeriodProvider, usePeriod } from '../PeriodContext'
 
 function TestConsumer() {
-  const { month, year, setMonth, setYear } = usePeriod()
+  const { month, year, setMonth, setYear, setPeriod } = usePeriod()
 
   return (
     <div>
@@ -11,6 +11,7 @@ function TestConsumer() {
       <span data-testid="year">{year}</span>
       <button onClick={() => setMonth('12')}>set-month</button>
       <button onClick={() => setYear(2030)}>set-year</button>
+      <button onClick={() => setPeriod('1', 2027)}>set-period</button>
     </div>
   )
 }
@@ -67,6 +68,24 @@ describe('PeriodContext', () => {
 
     const saved = JSON.parse(sessionStorage.getItem('period')!)
     expect(saved.month).toBe('12')
+  })
+
+  it('should update month and year together', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <PeriodProvider>
+        <TestConsumer />
+      </PeriodProvider>
+    )
+
+    await user.click(screen.getByText('set-period'))
+
+    expect(screen.getByTestId('month')).toHaveTextContent('1')
+    expect(screen.getByTestId('year')).toHaveTextContent('2027')
+
+    const saved = JSON.parse(sessionStorage.getItem('period')!)
+    expect(saved).toEqual({ month: '1', year: 2027 })
   })
 
   it('should update year and persist to sessionStorage', async () => {

@@ -36,7 +36,7 @@ export function ToastItem({ toast, onRemove }: ToastItemProps) {
       <div
          ref={ref}
          onClick={handleClose}
-         className={`bg-[#222A36] text-gray-100 px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 pointer-events-auto border-l-4 ${borderColors[toast.type]} transition-all duration-300 cursor-pointer ${visible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-24'}`}
+         className={`bg-[#171717] text-gray-100 px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 pointer-events-auto border-l-4 ${borderColors[toast.type]} transition-all duration-300 cursor-pointer ${visible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-24'}`}
          style={{ minWidth: 320, boxShadow: '0 4px 24px rgba(0,0,0,0.12)' }}
       >
          <span className="toast-icon flex-shrink-0">{icons[toast.type]}</span>

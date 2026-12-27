@@ -17,7 +17,7 @@ function applyTheme(next: Theme) {
     root.classList.add('dark');
     root.setAttribute('data-theme', 'dark');
 
-    if (metaTheme) metaTheme.setAttribute('content', '#111827');
+    if (metaTheme) metaTheme.setAttribute('content', '#0a0a0a');
   }
   else {
     root.classList.remove('dark');

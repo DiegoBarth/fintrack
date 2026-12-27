@@ -97,7 +97,7 @@ describe('ThemeContext', () => {
     expect(screen.getByTestId('theme')).toHaveTextContent('dark')
     expect(document.documentElement.classList.contains('dark')).toBe(true)
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
-    expect(meta.getAttribute('content')).toBe('#111827')
+    expect(meta.getAttribute('content')).toBe('#0a0a0a')
     expect(localStorage.getItem('theme')).toBe('dark')
   })
 

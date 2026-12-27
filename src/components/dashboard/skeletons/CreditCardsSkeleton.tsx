@@ -17,7 +17,7 @@ export function CreditCardsSkeleton() {
             top-6 sm:top-10
             -translate-x-1/2
             w-[75%] sm:w-80
-            rounded-xl
+            rounded-2xl
             p-4
             shadow-2xl
             bg-white dark:bg-zinc-900
@@ -47,7 +47,7 @@ export function CreditCardsSkeleton() {
             lg:translate-y-[18%]
             translate-x-[100px] sm:translate-x-[220px] lg:translate-x-[18%]
             w-[75%] sm:w-80
-            rounded-xl
+            rounded-2xl
             p-4
             shadow-2xl
             bg-white dark:bg-zinc-900

@@ -71,7 +71,7 @@ export default function CreditCards({ cards }: Props) {
   }
 
   return (
-    <section className="relative mt-2 h-[300px] select-none overflow-hidden sm:h-[320px]">
+    <section className="relative mt-2 h-[420px] select-none overflow-hidden sm:h-[460px]">
       <div className="flex items-center justify-between mb-4 px-4">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Cartões</h2>
         <div className="flex items-center gap-2">
@@ -99,7 +99,7 @@ export default function CreditCards({ cards }: Props) {
                      absolute left-1/2 
                      top-6 sm:top-10
                      w-[75%] sm:w-80
-                     border border-border bg-card p-4
+                     rounded-2xl border border-border bg-card p-4
                      transition-all duration-500 ease-out
                      ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}
                   `}
@@ -107,7 +107,7 @@ export default function CreditCards({ cards }: Props) {
             onClick={() => !isDragging && setActive(index)}
           >
             {hiddenImages[c.cardName] && (
-              <div className="mb-3 flex h-16 items-end bg-foreground px-3 py-2 text-background">
+              <div className="mb-3 flex aspect-[1.586/1] w-full items-end rounded-lg bg-foreground px-3 py-2 text-background">
                 <span className="text-sm tracking-wide">{c.cardName}</span>
               </div>
             )}
@@ -117,7 +117,7 @@ export default function CreditCards({ cards }: Props) {
               className={
                 hiddenImages[c.cardName]
                   ? 'sr-only'
-                  : 'pointer-events-none mb-3 h-24 w-full bg-muted object-contain sm:h-28'
+                  : 'pointer-events-none mb-3 aspect-[1.586/1] h-auto w-full rounded-lg object-cover'
               }
               onError={() => setHiddenImages((current) => ({ ...current, [c.cardName]: true }))}
             />
@@ -159,23 +159,25 @@ export default function CreditCards({ cards }: Props) {
         </button>
       </div>
 
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-50">
-        {cards.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setActive(i)}
-            className="relative flex items-center justify-center w-8 h-8"
-            aria-label={`Ir para cartão ${i + 1}`}
-          >
-            <span
-              className={`block h-2 rounded-full transition-all duration-300 ${i === active
-                ? 'w-6 bg-foreground'
-                : 'w-2 bg-border'
-                }`}
-            />
-          </button>
-        ))}
-      </div>
+      {cards.length > 1 ? (
+        <div className="absolute bottom-4 left-1/2 z-50 flex -translate-x-1/2 gap-2">
+          {cards.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActive(i)}
+              className="relative flex h-8 w-8 items-center justify-center"
+              aria-label={`Ir para cartão ${i + 1}`}
+            >
+              <span
+                className={`block h-2 rounded-full transition-all duration-300 ${i === active
+                  ? 'w-6 bg-foreground'
+                  : 'w-2 bg-border'
+                  }`}
+              />
+            </button>
+          ))}
+        </div>
+      ) : null}
     </section>
   )
 }

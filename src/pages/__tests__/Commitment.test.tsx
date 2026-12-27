@@ -24,6 +24,17 @@ vi.mock('@/hooks/useCommitment', () => ({
   useCommitment: vi.fn(),
 }))
 
+vi.mock('@/hooks/useDashboard', () => ({
+  useDashboard: () => ({
+    dashboard: {
+      monthlyBalance: [],
+      topCategories: [],
+      cardsSummary: [],
+    },
+    isLoading: false,
+  }),
+}))
+
 vi.mock('@/components/layout/Layout', () => ({
   Layout: ({ children, title, onBack, subtitle }: any) => (
     <div data-testid="layout">

@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { CreditCardSummary } from '@/types/Dashboard'
 import { numberToCurrency } from '@/utils/formatters'
-import { BASE_PATH, SWIPE_MIN_DISTANCE_PX } from '@/config/constants'
+import { SWIPE_MIN_DISTANCE_PX } from '@/config/constants'
+import { cardImageSrc } from '@/utils/cardImageSrc'
 
 interface Props {
   cards: CreditCardSummary[]
@@ -92,7 +93,9 @@ export default function CreditCards({ cards }: Props) {
         onMouseUp={handleEnd}
         onMouseLeave={handleEnd}
       >
-        {cards.map((c, index) => (
+        {cards.map((c, index) => {
+          const imageSrc = cardImageSrc(c.image)
+          return (
           <div
             key={c.cardName}
             className={`
@@ -106,21 +109,24 @@ export default function CreditCards({ cards }: Props) {
             style={getStyle(index)}
             onClick={() => !isDragging && setActive(index)}
           >
-            {hiddenImages[c.cardName] && (
+            {(!imageSrc || hiddenImages[c.cardName]) && (
               <div className="mb-3 flex aspect-[1.586/1] w-full items-end rounded-lg bg-foreground px-3 py-2 text-background">
                 <span className="text-sm tracking-wide">{c.cardName}</span>
               </div>
             )}
-            <img
-              src={`${BASE_PATH}cards/${c.image}.jpg`}
-              alt={c.cardName}
-              className={
-                hiddenImages[c.cardName]
-                  ? 'sr-only'
-                  : 'pointer-events-none mb-3 aspect-[1.586/1] h-auto w-full rounded-lg object-cover'
-              }
-              onError={() => setHiddenImages((current) => ({ ...current, [c.cardName]: true }))}
-            />
+            {imageSrc ? (
+              <img
+                src={imageSrc}
+                alt={c.cardName}
+                referrerPolicy="no-referrer"
+                className={
+                  hiddenImages[c.cardName]
+                    ? 'sr-only'
+                    : 'pointer-events-none mb-3 aspect-[1.586/1] h-auto w-full rounded-lg object-cover'
+                }
+                onError={() => setHiddenImages((current) => ({ ...current, [c.cardName]: true }))}
+              />
+            ) : null}
 
             <h3 className="text-gray-900 dark:text-gray-100 font-semibold text-lg">{c.cardName}</h3>
 
@@ -139,7 +145,8 @@ export default function CreditCards({ cards }: Props) {
               </div>
             </div>
           </div>
-        ))}
+          )
+        })}
       </div>
 
       <div className="hidden lg:block">

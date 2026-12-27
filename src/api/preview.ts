@@ -167,7 +167,7 @@ function buildPreview() {
     cardsSummary: [
       {
         cardName: 'Bradesco',
-        image: 'bradesco',
+        image: '',
         totalLimit: 8000,
         availableLimit: 5200,
         usedPercentage: 35,
@@ -175,7 +175,7 @@ function buildPreview() {
       },
       {
         cardName: 'Itaú',
-        image: 'itau',
+        image: '',
         totalLimit: 5000,
         availableLimit: 3100,
         usedPercentage: 38,
@@ -183,7 +183,7 @@ function buildPreview() {
       },
       {
         cardName: 'Mercado Pago',
-        image: 'mercadopago',
+        image: '',
         totalLimit: 2000,
         availableLimit: 1640,
         usedPercentage: 18,

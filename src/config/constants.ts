@@ -64,6 +64,3 @@ export const CATEGORIES = [
 
 /** Commitment types used in registration. */
 export const COMMITMENT_TYPES = ['Fixo', 'Variável', 'Cartão'];
-
-/** Cards used when registering commitments of type "Card". */
-export const CARDS = ['Bradesco', 'Itaú', 'Mercado Pago'];

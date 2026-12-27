@@ -18,6 +18,20 @@ vi.mock('@/hooks/useCommitment', () => ({
   }),
 }))
 
+vi.mock('@/hooks/useDashboard', () => ({
+  useDashboard: () => ({
+    dashboard: {
+      monthlyBalance: [],
+      topCategories: [],
+      cardsSummary: [
+        { cardName: 'Bradesco', image: 'bradesco', totalLimit: 1000, availableLimit: 1000, usedPercentage: 0, statementTotal: 0 },
+        { cardName: 'Nubank', image: 'nubank', totalLimit: 500, availableLimit: 500, usedPercentage: 0, statementTotal: 0 },
+      ],
+    },
+    isLoading: false,
+  }),
+}))
+
 vi.mock('@/hooks/useValidation', () => ({
   useValidation: () => ({ validate: mockValidate }),
 }))

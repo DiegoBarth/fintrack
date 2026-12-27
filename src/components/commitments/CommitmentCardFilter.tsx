@@ -1,19 +1,20 @@
 import { cn } from '@/lib/utils'
-import { CARDS } from '@/config/constants'
 
 type CardFilterValue = string | null
 
 interface Props {
    value: CardFilterValue
    onChange: (card: CardFilterValue) => void
+   cards: string[]
    className?: string
 }
 
 /**
- * Filter chips for commitments by card (Bradesco, Itaú, Mercado Pago).
+ * Filter chips for commitments by card.
+ * Card names come from the dashboard summary and the loaded commitments.
  * "Todos" shows all commitments; selecting a card shows only that card's installments.
  */
-export function CommitmentCardFilter({ value, onChange, className }: Props) {
+export function CommitmentCardFilter({ value, onChange, cards, className }: Props) {
    return (
       <div
          className={cn(
@@ -28,7 +29,7 @@ export function CommitmentCardFilter({ value, onChange, className }: Props) {
             selected={value === null}
             onClick={() => onChange(null)}
          />
-         {CARDS.map((card) => (
+         {cards.map((card) => (
             <FilterChip
                key={card}
                label={card}

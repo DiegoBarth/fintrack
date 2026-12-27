@@ -1,0 +1,1 @@
+function e(e,t=[]){let n=new Set;for(let t of e)t.cardName&&n.add(t.cardName);for(let e of t)e.card&&n.add(e.card);return[...n].sort((e,t)=>e.localeCompare(t,`pt-BR`))}export{e as t};

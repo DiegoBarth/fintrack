@@ -2,7 +2,6 @@ import { memo, useMemo } from 'react'
 import type { Commitment } from '@/types/Commitment'
 import { CommitmentList } from '@/components/commitments/CommitmentList'
 import { numberToCurrency, dateBRToISO } from '@/utils/formatters'
-import { CARDS } from '@/config/constants'
 
 function sortCardItems(items: Commitment[]): Commitment[] {
   return [...items].sort((a, b) => {
@@ -72,18 +71,16 @@ export const CommitmentListGrouped = memo(function CommitmentListGrouped({
         byCard[card].push(c)
       }
 
-      for (const card of CARDS) {
+      const cardNames = Object.keys(byCard)
+        .filter((card) => card !== 'Outros')
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+
+      for (const card of cardNames) {
         const cardItems = byCard[card]
         if (cardItems?.length) result.push({ type: 'Cartão', card, items: sortCardItems(cardItems) })
       }
       if (byCard['Outros']?.length) {
         result.push({ type: 'Cartão', card: 'Outros', items: sortCardItems(byCard['Outros']) })
-      }
-
-      const otherCards = Object.keys(byCard).filter((k) => !CARDS.includes(k) && k !== 'Outros')
-      for (const card of otherCards) {
-        const cardItems = byCard[card]
-        if (cardItems?.length) result.push({ type: 'Cartão', card, items: sortCardItems(cardItems) })
       }
 
     }

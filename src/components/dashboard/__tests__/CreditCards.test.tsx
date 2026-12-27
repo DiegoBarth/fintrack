@@ -4,14 +4,13 @@ import CreditCards from '@/components/dashboard/CreditCards'
 import type { CreditCardSummary } from '@/types/Dashboard'
 
 vi.mock('@/config/constants', () => ({
-  BASE_PATH: '/',
   SWIPE_MIN_DISTANCE_PX: 50,
 }))
 
 function createCard(overrides: Partial<CreditCardSummary> = {}): CreditCardSummary {
   return {
     cardName: 'Bradesco',
-    image: 'bradesco',
+    image: 'https://drive.google.com/file/d/bradesco-file/view',
     totalLimit: 10000,
     availableLimit: 7000,
     usedPercentage: 30,
@@ -53,9 +52,9 @@ describe('CreditCards', () => {
   })
 
   it('renders image with correct src and alt', () => {
-    render(<CreditCards cards={[createCard({ cardName: 'Test Card', image: 'test-img' })]} />)
+    render(<CreditCards cards={[createCard({ cardName: 'Test Card', image: 'https://drive.google.com/file/d/test-file/view' })]} />)
     const img = screen.getByRole('img', { name: 'Test Card' })
-    expect(img).toHaveAttribute('src', '/cards/test-img.jpg')
+    expect(img).toHaveAttribute('src', 'https://drive.google.com/thumbnail?id=test-file&sz=w1000')
   })
 
   it('changes active card when dot is clicked', () => {
@@ -148,7 +147,7 @@ describe('CreditCards', () => {
       />
     )
     expect(screen.getByText('1 / 2')).toBeInTheDocument()
-    fireEvent.click(screen.getByText('Card 2'))
+    fireEvent.click(screen.getByRole('heading', { name: 'Card 2' }))
     expect(screen.getByText('2 / 2')).toBeInTheDocument()
   })
 
@@ -232,6 +231,6 @@ describe('CreditCards', () => {
     expect(screen.getByText('1 / 3')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Ir para cartão 3' }))
     expect(screen.getByText('3 / 3')).toBeInTheDocument()
-    expect(screen.getByText('C')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'C' })).toBeInTheDocument()
   })
 })

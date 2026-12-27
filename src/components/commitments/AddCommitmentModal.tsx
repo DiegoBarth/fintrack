@@ -5,9 +5,11 @@ import { BaseModal } from '@/components/ui/BaseModal'
 import { CustomSelect } from '@/components/ui/CustomSelect'
 import { usePeriod } from '@/contexts/PeriodContext'
 import { useCommitment } from '@/hooks/useCommitment'
+import { useDashboard } from '@/hooks/useDashboard'
 import { useValidation } from '@/hooks/useValidation'
 import { CreateCommitmentSchema, CreateCardCommitmentSchema } from '@/schemas/commitment.schema'
-import { CATEGORIES, COMMITMENT_TYPES, CARDS } from '@/config/constants'
+import { CATEGORIES, COMMITMENT_TYPES } from '@/config/constants'
+import { cardNamesFrom } from '@/utils/cardNames'
 import { useToast } from '@/contexts/toast';
 import type { Commitment } from '@/types/Commitment'
 
@@ -37,6 +39,8 @@ const defaultValues: Partial<Commitment> = {
 export default function AddCommitmentModal({ isOpen, onClose }: AddCommitmentModalProps) {
    const { month, year } = usePeriod()
    const { create, createCard, isSaving } = useCommitment(month, String(year))
+   const { dashboard } = useDashboard(month, String(year))
+   const cardOptions = cardNamesFrom(dashboard.cardsSummary)
    const toast = useToast();
    const { validate } = useValidation()
 
@@ -293,7 +297,7 @@ export default function AddCommitmentModal({ isOpen, onClose }: AddCommitmentMod
                               label="Cartão de crédito"
                               value={field.value ?? ''}
                               onChange={field.onChange}
-                              options={CARDS}
+                              options={cardOptions}
                            />
                         )}
                      />

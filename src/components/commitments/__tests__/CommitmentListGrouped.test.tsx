@@ -128,7 +128,7 @@ describe('CommitmentListGrouped', () => {
     expect(screen.getAllByText('Outro cartão').length).toBeGreaterThan(0)
   })
 
-  it('shows commitments with card not in CARDS under their own card name', () => {
+  it('shows commitments under the card name returned by the data', () => {
     const commitments = [
       createCommitment({
         type: 'Cartão',

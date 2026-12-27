@@ -7,6 +7,8 @@ import { CommitmentCardStatement } from '@/components/commitments/CommitmentCard
 import { CommitmentSkeleton } from '@/components/commitments/CommitmentSkeleton'
 import { usePeriod } from '@/contexts/PeriodContext';
 import { useCommitment } from '@/hooks/useCommitment';
+import { useDashboard } from '@/hooks/useDashboard';
+import { cardNamesFrom } from '@/utils/cardNames';
 import { Layout } from '@/components/layout/Layout';
 import { numberToCurrency } from '@/utils/formatters';
 import { Plus } from 'lucide-react';
@@ -18,6 +20,11 @@ const EditCommitmentModal = lazy(() => import('@/components/commitments/EditComm
 export default function Commitment() {
   const { month, year } = usePeriod()
   const { commitments, isLoading, payCardStatement } = useCommitment(month, String(year))
+  const { dashboard } = useDashboard(month, String(year))
+  const cardNames = useMemo(
+    () => cardNamesFrom(dashboard.cardsSummary, commitments),
+    [dashboard.cardsSummary, commitments]
+  )
   const [commitmentSelected, setCommitmentSelected] = useState<Commitment | null>(null)
   const [modalIsOpen, setModalOpen] = useState(false)
   const [typeFilter, setTypeFilter] = useState<CommitmentTypeFilterValue>(null)
@@ -132,6 +139,7 @@ export default function Commitment() {
             <CommitmentCardFilter
               value={cardFilter}
               onChange={setCardFilter}
+              cards={cardNames}
             />
           )}
         </div>

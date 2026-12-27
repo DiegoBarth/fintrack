@@ -1,1 +1,0 @@
-import{_ as e}from"./index-lfcsEW53.js";var t=e(`minus`,[[`path`,{d:`M5 12h14`,key:`1ays0h`}]]);export{t};

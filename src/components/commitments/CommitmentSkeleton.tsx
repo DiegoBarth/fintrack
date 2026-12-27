@@ -8,11 +8,11 @@ export function CommitmentSkeleton() {
       <div className="grid grid-cols-2 gap-3">
         <div className={`${cardClass} px-4 py-3.5`}>
           <Skeleton className="h-3 w-12" />
-          <Skeleton className="mt-2 h-7 w-28" />
+          <Skeleton className="mt-2 h-6 w-24" />
         </div>
         <div className={`${cardClass} border-amber-500/40 px-4 py-3.5`}>
           <Skeleton className="h-3 w-14" />
-          <Skeleton className="mt-2 h-7 w-28" />
+          <Skeleton className="mt-2 h-6 w-24" />
         </div>
       </div>
 

@@ -38,7 +38,7 @@ export function HomeFallback({ onLogout }: HomeFallbackProps) {
         </div>
         <h2 className="px-1 pt-1 text-sm font-medium text-foreground">Resumo do mês</h2>
         <div className="grid gap-2.5">
-          <MetricSkeleton accent="#3b82f6" />
+          <MetricSkeleton accent="#10b981" />
           <MetricSkeleton accent="#ef4444" />
           <MetricSkeleton accent="#f59e0b" />
           <MetricSkeleton accent="#818cf8" />

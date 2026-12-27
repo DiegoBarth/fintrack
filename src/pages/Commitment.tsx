@@ -104,12 +104,13 @@ export default function Commitment() {
     <Layout title="Compromissos" onBack={handleBack} showPeriodoFilters headerVariant="commitment">
       <div className="space-y-4 pb-24">
         <div className="grid grid-cols-2 gap-3">
-          <ListSummaryCard label="Total" amount={totalAmount} />
+          <ListSummaryCard label="Total" amount={totalAmount} size="compact" />
           <ListSummaryCard
             label="A pagar"
             amount={pendingAmount}
             amountClassName="text-amber-600 dark:text-amber-400"
             className="border-amber-500/40"
+            size="compact"
           />
         </div>
 

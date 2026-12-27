@@ -40,6 +40,7 @@ describe('MonthlySummary', () => {
     render(<MonthlySummary />)
     expect(screen.getByText('Entradas')).toBeInTheDocument()
     expect(screen.getByText('R$ 5.000,00')).toBeInTheDocument()
+    expect(screen.getByText('R$ 5.000,00')).toHaveClass('text-emerald-600')
   })
 
   it('renders Gastos and Compromissos cards', () => {

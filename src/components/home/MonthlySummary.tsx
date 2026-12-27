@@ -72,8 +72,8 @@ export default function MonthlySummary() {
           label="Entradas"
           amount={totals.totalIncomes}
           loading={isLoading}
-          accent="#3b82f6"
-          amountClass="text-blue-600 dark:text-blue-400"
+          accent="#10b981"
+          amountClass="text-emerald-600 dark:text-emerald-400"
           icon={<Plus className="h-4 w-4" />}
         />
         <Metric

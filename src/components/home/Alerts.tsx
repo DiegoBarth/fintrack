@@ -110,7 +110,7 @@ export default function Alerts() {
 
    return (
       <>
-         <div className="grid gap-3 grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] justify-center">
+         <div className="mb-4 grid gap-3 grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] justify-center">
             {overdueDisplayItems.length > 0 && (
                <AlertCard
                   title={`${overdueDisplayItems.length} ${pluralize(overdueDisplayItems.length, "conta vencida", "contas vencidas")}`}

@@ -16,6 +16,7 @@ interface LayoutProps {
   headerVariant?: HeaderVariant
   containerClassName?: string
   contentClassName?: string
+  reserveBottomPadding?: boolean
 }
 
 export function Layout({
@@ -29,12 +30,13 @@ export function Layout({
   headerVariant,
   containerClassName = 'max-w-5xl',
   contentClassName = '',
+  reserveBottomPadding = true,
 }: LayoutProps) {
   const { month, setMonth, year, setYear, setPeriod } = usePeriod()
 
   return (
-    <div className="min-h-screen bg-background text-foreground" data-header={headerVariant ?? 'default'}>
-      <div className={`mx-auto ${containerClassName} px-4 pb-8`}>
+    <div className="min-h-dvh bg-background text-foreground" data-header={headerVariant ?? 'default'}>
+      <div className={`mx-auto ${containerClassName} px-4 ${reserveBottomPadding ? 'pb-8' : ''}`}>
         <header className="pb-2 pt-5">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">

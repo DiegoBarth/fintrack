@@ -26,7 +26,7 @@ vi.mock('@/services/dashboardQuery', () => ({
 }))
 
 vi.mock('@/components/layout/Layout', () => ({
-  Layout: ({ children, title, onLogout, showPeriodoFilters, headerSlot }: any) => (
+  Layout: ({ children, title, showPeriodoFilters, headerSlot }: any) => (
     <div data-testid="layout">
       <h1>{title}</h1>
       {headerSlot}
@@ -52,12 +52,38 @@ vi.mock('@/components/home/MonthlySummary', () => ({
   __esModule: true,
   default: () => <div data-testid="monthly-summary">MonthlySummary</div>,
 }))
+vi.mock('@/components/home/GeminiAdvisor', () => ({
+  __esModule: true,
+  default: () => <div data-testid="gemini-advisor">GeminiAdvisor</div>,
+}))
+vi.mock('@/components/home/HomeFallback', () => ({
+  HomeFallback: () => <div data-testid="home-fallback">HomeFallback</div>,
+}))
+
+const mockUseSummary = vi.fn((): {
+  summary: Record<string, never> | null
+  isLoading: boolean
+  isError: boolean
+} => ({
+  summary: {},
+  isLoading: false,
+  isError: false,
+}))
+
+vi.mock('@/hooks/useSummary', () => ({
+  useSummary: () => mockUseSummary(),
+}))
 
 describe('Home', () => {
   const onLogout = vi.fn()
 
   beforeEach(() => {
     vi.clearAllMocks()
+    mockUseSummary.mockReturnValue({
+      summary: {},
+      isLoading: false,
+      isError: false,
+    })
   })
 
   it('renders Layout with title Home', () => {
@@ -84,18 +110,30 @@ describe('Home', () => {
     expect(mockPrefetch).toHaveBeenCalledWith({ queryKey: ['dashboard', '1', '2026'] })
   })
 
-  it('renders Alerts section', async () => {
+  it('renders Alerts section', () => {
     render(<Home onLogout={onLogout} />)
-    expect(await screen.findByTestId('alerts')).toBeInTheDocument()
+    expect(screen.getByTestId('alerts')).toBeInTheDocument()
   })
 
-  it('renders MonthlySummary section', async () => {
+  it('renders MonthlySummary section', () => {
     render(<Home onLogout={onLogout} />)
-    expect(await screen.findByTestId('monthly-summary')).toBeInTheDocument()
+    expect(screen.getByTestId('monthly-summary')).toBeInTheDocument()
   })
 
-  it('renders QuickActions in fixed bottom section', async () => {
+  it('renders QuickActions in fixed bottom section', () => {
     render(<Home onLogout={onLogout} />)
-    expect(await screen.findByTestId('quick-actions')).toBeInTheDocument()
+    expect(screen.getByTestId('quick-actions')).toBeInTheDocument()
+  })
+
+  it('keeps the home skeleton until the first summary load finishes', () => {
+    mockUseSummary.mockReturnValue({
+      summary: null,
+      isLoading: true,
+      isError: false,
+    })
+
+    render(<Home onLogout={onLogout} />)
+    expect(screen.getByTestId('home-fallback')).toBeInTheDocument()
+    expect(screen.queryByTestId('monthly-summary')).not.toBeInTheDocument()
   })
 })

@@ -40,9 +40,9 @@ describe('SwipeLayout', () => {
     })
   })
 
-  it('renders container with min-h-screen and overflow-x-hidden', () => {
+  it('renders container with min-h-dvh and overflow-x-hidden', () => {
     const { container } = renderSwipeLayout()
-    const wrapper = container.querySelector('.relative.min-h-screen.overflow-x-hidden')
+    const wrapper = container.querySelector('.relative.min-h-dvh.overflow-x-hidden')
     expect(wrapper).toBeInTheDocument()
   })
 
@@ -57,7 +57,7 @@ describe('SwipeLayout', () => {
     vi.mocked(useSwipeNavigation).mockReturnValue({ handlers, arrow: null })
     renderSwipeLayout()
     expect(useSwipeNavigation).toHaveBeenCalled()
-    const wrapper = document.querySelector('.relative.min-h-screen.overflow-x-hidden')
+    const wrapper = document.querySelector('.relative.min-h-dvh.overflow-x-hidden')
     expect(wrapper).toBeInTheDocument()
   })
 

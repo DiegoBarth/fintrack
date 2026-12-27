@@ -118,7 +118,7 @@ export const CommitmentList = memo(function CommitmentList({ commitments, onSele
             </ListColMuted>
 
             <ListColMuted span={2}>
-               <span className={isOverdue ? 'text-red-800 dark:text-red-300' : 'text-muted-foreground'}>
+               <span className={`whitespace-nowrap ${isOverdue ? 'text-red-800 dark:text-red-300' : 'text-muted-foreground'}`}>
                   {isPaid ? `Pago em ${commitment.paymentDate}` : `Vence em ${commitment.dueDate}`}
                </span>
             </ListColMuted>

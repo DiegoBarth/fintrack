@@ -11,7 +11,7 @@ describe('ExpenseSkeleton', () => {
   it('renders multiple row placeholders', () => {
     const { container } = render(<ExpenseSkeleton />)
     const rows = container.querySelectorAll('.space-y-3 > div')
-    expect(rows.length).toBe(10)
+    expect(rows.length).toBe(11)
   })
 
   it('renders skeleton elements with rounded borders', () => {

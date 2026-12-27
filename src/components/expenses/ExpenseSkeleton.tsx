@@ -1,46 +1,40 @@
 import { Skeleton } from "@/components/ui/Skeleton"
 
+const cardClass = "rounded-2xl border border-border bg-card"
+
 export function ExpenseSkeleton() {
   return (
-    <div className="pt-1 max-w-7xl mx-auto w-full">
+    <div className="w-full pt-1">
       <div className="space-y-3">
-        <div className="flex justify-between items-center px-1">
+        <div className="flex items-center justify-between px-1">
           <Skeleton className="h-4 w-24" />
-          <Skeleton className="h-5 w-20" />
+          <Skeleton className="h-9 w-28 rounded-xl" />
         </div>
         {[...Array(10)].map((_, i) => (
-          <div key={i} className={i === 0 ? "pt-1" : ""}>
-            <div className="md:hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 p-3 shadow-sm h-[70px] flex flex-col justify-between">
-              <div className="flex justify-between items-start">
+          <div key={i}>
+            <div className={`${cardClass} flex h-[70px] flex-col justify-between p-3 lg:hidden`}>
+              <div className="flex items-start justify-between gap-3">
                 <Skeleton className="h-5 w-40" />
-                <Skeleton className="h-5 w-24 bg-red-50 dark:bg-red-900/10" />
+                <Skeleton className="h-5 w-24" />
               </div>
-
-              <div className="flex items-center justify-between">
-                <Skeleton className="h-3 w-48 opacity-70" />
-                <Skeleton className="h-4 w-12 bg-green-50 dark:bg-green-900/10" />
+              <div className="flex items-center justify-between gap-3">
+                <Skeleton className="h-3 w-36 opacity-70" />
+                <Skeleton className="h-4 w-16" />
               </div>
             </div>
 
-            <div className="hidden md:grid grid-cols-12 gap-4 items-center rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 p-4 h-[64px] shadow-sm">
+            <div className={`${cardClass} hidden h-16 grid-cols-12 items-center gap-4 p-4 lg:grid`}>
               <div className="col-span-4">
-                <Skeleton className="h-5 w-48" />
+                <Skeleton className="h-5 w-44" />
               </div>
-
+              <div className="col-span-3">
+                <Skeleton className="h-4 w-24 opacity-70" />
+              </div>
+              <div className="col-span-3">
+                <Skeleton className="h-4 w-32 opacity-70" />
+              </div>
               <div className="col-span-2">
-                <Skeleton className="h-4 w-24 opacity-60" />
-              </div>
-
-              <div className="col-span-2">
-                <Skeleton className="h-4 w-32 opacity-70 bg-green-50/50 dark:bg-green-900/5" />
-              </div>
-
-              <div className="col-span-2 text-right">
-                <Skeleton className="h-5 w-24 ml-auto bg-red-50 dark:bg-red-900/10" />
-              </div>
-
-              <div className="col-span-2 flex justify-end">
-                <Skeleton className="h-5 w-16 bg-green-50 dark:bg-green-900/10" />
+                <Skeleton className="ml-auto h-5 w-24" />
               </div>
             </div>
           </div>

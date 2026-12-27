@@ -11,7 +11,7 @@ vi.mock('@/components/ui/Skeleton', () => ({
 describe('IncomeSkeleton', () => {
   it('renders container with expected structure', () => {
     const { container } = render(<IncomeSkeleton />)
-    const wrapper = container.querySelector('.pt-1.max-w-7xl')
+    const wrapper = container.querySelector('.w-full.pt-1')
     expect(wrapper).toBeInTheDocument()
     expect(wrapper?.querySelector('.space-y-3')).toBeInTheDocument()
   })
@@ -24,7 +24,7 @@ describe('IncomeSkeleton', () => {
 
   it('renders mobile and desktop layout placeholders', () => {
     const { container } = render(<IncomeSkeleton />)
-    expect(container.querySelector('.md\\:hidden')).toBeInTheDocument()
-    expect(container.querySelector('.hidden.md\\:grid')).toBeInTheDocument()
+    expect(container.querySelector('.lg\\:hidden')).toBeInTheDocument()
+    expect(container.querySelector('.hidden.lg\\:grid')).toBeInTheDocument()
   })
 })

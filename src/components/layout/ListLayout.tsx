@@ -17,8 +17,8 @@ export function ListLayout<T>({
   keyExtractor,
   renderMobileItem,
   renderDesktopItem,
-  mobileClassName = 'space-y-3 sm:hidden',
-  desktopClassName = 'hidden sm:grid grid-cols-12 gap-3',
+  mobileClassName = 'space-y-3 lg:hidden',
+  desktopClassName = 'hidden lg:grid grid-cols-12 gap-3',
 }: ListLayoutProps<T>) {
   if (itens.length === 0) {
     return (

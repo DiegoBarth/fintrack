@@ -16,7 +16,7 @@ describe('CommitmentSkeleton', () => {
 
   it('renders multiple list item placeholders', () => {
     const { container } = render(<CommitmentSkeleton />)
-    const skeletons = container.querySelectorAll('[class*="rounded-lg"][class*="border"]')
+    const skeletons = container.querySelectorAll('[class*="rounded-2xl"][class*="border"]')
     expect(skeletons.length).toBeGreaterThanOrEqual(6)
   })
 })

@@ -27,7 +27,7 @@ export function Layout({
   headerSlot,
   subtitle,
   headerVariant,
-  containerClassName = 'max-w-lg',
+  containerClassName = 'max-w-5xl',
   contentClassName = '',
 }: LayoutProps) {
   const { month, setMonth, year, setYear } = usePeriod()

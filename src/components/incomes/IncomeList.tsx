@@ -87,7 +87,7 @@ export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props)
             </ListColDescription>
 
             <ListColMuted span={4}>
-               <span>
+               <span className="whitespace-nowrap">
                   {dateText}
                </span>
             </ListColMuted>
@@ -95,12 +95,12 @@ export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props)
             <ListColValue>
                {numberToCurrency(income.amount)}
             </ListColValue>
-            <div className="col-span-2 text-right flex justify-end items-center gap-2">
+            <div className="col-span-2 flex items-center justify-end">
                <span
                   className={
                      received
-                        ? 'font-medium text-foreground'
-                        : 'font-medium text-muted-foreground'
+                        ? 'whitespace-nowrap font-medium text-foreground'
+                        : 'whitespace-nowrap font-medium text-muted-foreground'
                   }
                >
                   {received ? 'Recebido' : 'Em aberto'}

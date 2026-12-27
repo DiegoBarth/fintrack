@@ -58,12 +58,12 @@ export const ExpenseList = memo(function ExpenseList({ expenses, onSelect }: Pro
       <ListColDescription>
         {expense.description}
       </ListColDescription>
-      <ListColMuted span={2}>
+      <ListColMuted span={3}>
         {expense.category ?? '-'}
       </ListColMuted>
 
-      <ListColMuted span={2}>
-        <span>Pago em {expense.paymentDate}</span>
+      <ListColMuted span={3}>
+        <span className="whitespace-nowrap">Pago em {expense.paymentDate}</span>
       </ListColMuted>
 
       <ListColValue>

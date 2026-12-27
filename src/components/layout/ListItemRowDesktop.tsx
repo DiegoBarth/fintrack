@@ -13,7 +13,7 @@ export function ListItemRowDesktop({ children, onClick, variant }: Props) {
       <ListItemLayout
          onClick={onClick}
          variant={variant}
-         className="col-span-12 grid grid-cols-12 items-center p-4"
+         className="col-span-12 grid grid-cols-12 items-center gap-4 p-4"
       >
          {children}
       </ListItemLayout>

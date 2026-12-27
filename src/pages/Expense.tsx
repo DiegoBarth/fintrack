@@ -5,8 +5,8 @@ import { ExpenseSkeleton } from '@/components/expenses/ExpenseSkeleton'
 import { usePeriod } from '@/contexts/PeriodContext'
 import { useExpense } from '@/hooks/useExpense'
 import { Layout } from '@/components/layout/Layout'
-import { numberToCurrency } from '@/utils/formatters'
-import { Plus } from 'lucide-react'
+import { ListSummaryCard } from '@/components/layout/ListSummaryCard'
+import { FloatingAddButton } from '@/components/ui/FloatingAddButton'
 import type { Expense } from '@/types/Expense'
 
 const AddExpenseModal = lazy(() => import('@/components/expenses/AddExpenseModal'))
@@ -35,32 +35,27 @@ export default function Expense() {
 
   return (
     <Layout title="Gastos" onBack={handleBack} showPeriodoFilters headerVariant="expense">
-      <div>
-        <div className="mb-4 flex items-center justify-between gap-3">
-          {totalAmount > 0 ? (
-            <h2 className="flex flex-wrap items-baseline gap-2 text-sm text-muted-foreground">
-              <span>Total</span>
-              <span className="font-semibold tabular-nums text-foreground">
-                {numberToCurrency(totalAmount)}
-              </span>
-            </h2>
-          ) : <span />}
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-foreground px-3 py-2 text-sm font-medium text-background"
-            aria-label="Novo gasto"
-          >
-            <Plus className="h-4 w-4" />
-            Novo gasto
-          </button>
-        </div>
+      <div className="pb-24">
+        {totalAmount > 0 ? (
+          <ListSummaryCard
+            label="Total"
+            amount={totalAmount}
+            amountClassName="text-rose-600 dark:text-rose-400"
+            className="mb-4"
+          />
+        ) : null}
 
         <ExpenseList
           expenses={expenses}
           onSelect={setExpenseSelected}
         />
       </div>
+
+      <FloatingAddButton
+        label="Novo gasto"
+        tone="expense"
+        onClick={() => setModalOpen(true)}
+      />
 
       {modalIsOpen && (
         <Suspense fallback={null}>

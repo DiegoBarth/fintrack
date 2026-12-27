@@ -8,11 +8,11 @@ interface Props {
 export function ListItemHeaderMobile({ title, right }: Props) {
    return (
       <div className="flex justify-between items-start">
-         <div className="font-medium">
+         <div className="font-semibold">
             {title}
          </div>
 
-         <div className="font-semibold">
+         <div className="font-semibold tabular-nums">
             {right}
          </div>
       </div>

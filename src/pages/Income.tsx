@@ -5,8 +5,8 @@ import { IncomeSkeleton } from '@/components/incomes/IncomeSkeleton'
 import { usePeriod } from '@/contexts/PeriodContext'
 import { useIncome } from '@/hooks/useIncome'
 import { Layout } from '@/components/layout/Layout'
-import { numberToCurrency } from '@/utils/formatters'
-import { Plus } from 'lucide-react'
+import { ListSummaryCard } from '@/components/layout/ListSummaryCard'
+import { FloatingAddButton } from '@/components/ui/FloatingAddButton'
 import type { Income } from '@/types/Income'
 
 const AddIncomeModal = lazy(() => import('@/components/incomes/AddIncomeModal'))
@@ -35,32 +35,27 @@ export default function Income() {
 
   return (
     <Layout title="Receitas" onBack={handleBack} showPeriodoFilters headerVariant="income">
-      <div>
-        <div className="mb-4 flex items-center justify-between gap-3">
-          {totalAmount > 0 ? (
-            <h2 className="flex flex-wrap items-baseline gap-2 text-sm text-muted-foreground">
-              <span>Total</span>
-              <span className="font-semibold tabular-nums text-foreground">
-                {numberToCurrency(totalAmount)}
-              </span>
-            </h2>
-          ) : <span />}
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-foreground px-3 py-2 text-sm font-medium text-background"
-            aria-label="Nova receita"
-          >
-            <Plus className="h-4 w-4" />
-            Nova receita
-          </button>
-        </div>
+      <div className="pb-24">
+        {totalAmount > 0 ? (
+          <ListSummaryCard
+            label="Total"
+            amount={totalAmount}
+            amountClassName="text-emerald-600 dark:text-emerald-400"
+            className="mb-4"
+          />
+        ) : null}
 
         <IncomeList
           incomes={incomes}
           onSelect={setIncomeSelected}
         />
       </div>
+
+      <FloatingAddButton
+        label="Nova receita"
+        tone="income"
+        onClick={() => setModalOpen(true)}
+      />
 
       {modalIsOpen && (
         <Suspense fallback={null}>

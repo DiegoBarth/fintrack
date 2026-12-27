@@ -11,7 +11,14 @@ interface BaseModalProps {
    onDelete?: () => void
    isLoading?: boolean
    loadingText?: string
+   tone?: 'income' | 'expense' | 'commitment'
 }
+
+const SAVE_TONE = {
+   income: 'bg-emerald-600 text-white hover:bg-emerald-500',
+   expense: 'bg-rose-600 text-white hover:bg-rose-500',
+   commitment: 'bg-amber-500 text-white hover:bg-amber-400',
+} as const
 
 /**
  * Base modal with full accessibility.
@@ -32,7 +39,8 @@ export function BaseModal({
    onSave,
    onDelete,
    isLoading = false,
-   loadingText = 'Salvando...'
+   loadingText = 'Salvando...',
+   tone,
 }: BaseModalProps) {
    const trapRef = useFocusTrap(isOpen)
 
@@ -68,7 +76,7 @@ export function BaseModal({
          {/* Container com focus trap */}
          <div
             ref={trapRef}
-            className="relative flex max-h-[90vh] w-full flex-col border border-border bg-card md:w-[400px]"
+            className="relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-2xl border border-border bg-card md:w-[400px] md:rounded-2xl"
          >
             {/* Header */}
             {title && (
@@ -78,7 +86,7 @@ export function BaseModal({
                      onClick={isLoading ? undefined : onClose}
                      disabled={isLoading}
                      aria-label="Fechar modal"
-                     className={`text-sm text-muted-foreground hover:text-gray-700 dark:hover:text-gray-300 transition
+                     className={`rounded-xl border border-border px-3 py-1 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground
                         ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
                   >
                      Fechar
@@ -94,7 +102,7 @@ export function BaseModal({
                   onClick={onClose}
                   disabled={isLoading}
                   aria-label="Cancelar e fechar modal"
-                  className="flex-1 border border-border bg-card p-2 text-sm font-medium text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex-1 rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
                >
                   Cancelar
                </button>
@@ -105,7 +113,7 @@ export function BaseModal({
                      type="button"
                      disabled={isLoading}
                      aria-label="Excluir registro permanentemente"
-                     className="flex-1 bg-destructive p-2 text-sm font-medium text-destructive-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                     className="flex-1 rounded-xl bg-destructive px-3 py-2.5 text-sm font-medium text-destructive-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                      {isLoading && loadingText === 'Excluindo...' ? 'Excluindo...' : 'Excluir'}
                   </button>
@@ -117,7 +125,7 @@ export function BaseModal({
                      aria-label={type === 'create' ? 'Salvar novo registro' : 'Salvar alterações'}
                      type="button"
                      disabled={isLoading}
-                     className="flex-1 bg-foreground p-2 text-sm font-medium text-background hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                     className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-medium hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 ${tone ? SAVE_TONE[tone] : 'bg-foreground text-background'}`}
                   >
                      {isLoading && loadingText !== 'Excluindo...' ? loadingText : 'Salvar'}
                   </button>

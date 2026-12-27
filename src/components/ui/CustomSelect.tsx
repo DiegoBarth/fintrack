@@ -143,8 +143,8 @@ export function CustomSelect({ value, onChange, options, label, id, placeholder 
             aria-labelledby={label ? `${id}-label` : undefined}
             aria-controls={isOpen ? listboxId : undefined}
             aria-activedescendant={isOpen && highlightedIndex >= 0 ? `${listboxId}-option-${highlightedIndex}` : undefined}
-            className="flex h-10 w-full items-center justify-between rounded-md border border-gray-300 dark:border-gray-600
-               bg-white dark:bg-gray-700 p-2 text-sm outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-500"
+            className="flex h-11 w-full items-center justify-between rounded-xl border border-gray-300 dark:border-gray-600
+               bg-white dark:bg-gray-700 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-500"
          >
             <span className={value ? "text-black dark:text-white" : "text-muted-foreground dark:text-gray-400"}>
                {value || placeholder}
@@ -163,7 +163,7 @@ export function CustomSelect({ value, onChange, options, label, id, placeholder 
                   transform: 'translateY(-100%) translateY(-4px)',
                   zIndex: 10000
                }}
-               className="overflow-hidden rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-2xl animate-in fade-in zoom-in-95"
+               className="overflow-hidden rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-2xl animate-in fade-in zoom-in-95"
             >
                <div
                   id={listboxId}

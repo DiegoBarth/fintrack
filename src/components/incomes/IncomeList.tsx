@@ -2,22 +2,20 @@ import { memo, useCallback } from 'react'
 import { ListLayout } from '@/components/layout/ListLayout'
 import { ListItemLayout } from '@/components/layout/ListItemLayout'
 import type { Income } from '@/types/Income'
-import { dateBRToISO, numberToCurrency } from '@/utils/formatters'
+import { numberToCurrency } from '@/utils/formatters'
 import { ListItemHeaderMobile } from '@/components/layout/ListItemHeaderMobile'
 import { ListItemFooterMobile } from '@/components/layout/ListItemFooterMobile'
 import { ListColDescription } from '@/components/layout/ListColDescription'
 import { ListColMuted } from '@/components/layout/ListColMuted'
 import { ListColValue } from '@/components/layout/ListColValue'
 import { ListItemRowDesktop } from '@/components/layout/ListItemRowDesktop'
+import { StatusBadge } from '@/components/ui/StatusBadge'
 
 interface Props {
    incomes: Income[]
    onSelect: (income: Income) => void
 }
 
-/**
- * Income list with performance optimizations.
- */
 export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props) {
 
    const renderMobileItem = useCallback((income: Income) => {
@@ -26,8 +24,8 @@ export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props)
       return (
          <ListItemLayout
             onClick={() => onSelect(income)}
-            variant={received ? 'success' : 'default'}
-            className="p-3"
+            variant="success"
+            className="p-3.5"
          >
             <ListItemHeaderMobile
                title={income.description}
@@ -53,17 +51,9 @@ export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props)
                   </div>
                }
                right={
-                  <div className="flex flex-col items-end gap-1">
-                     <span
-                        className={
-                           received
-                              ? 'font-medium text-foreground'
-                              : 'font-medium text-muted-foreground'
-                        }
-                     >
-                        {received ? 'Recebido' : 'Em aberto'}
-                     </span>
-                  </div>
+                  <StatusBadge tone={received ? 'success' : 'muted'}>
+                     {received ? 'Recebido' : 'Em aberto'}
+                  </StatusBadge>
                }
             />
          </ListItemLayout>
@@ -73,38 +63,33 @@ export const IncomeList = memo(function IncomeList({ incomes, onSelect }: Props)
    const renderDesktopItem = useCallback((income: Income) => {
       const received = !!income.receivedDate
 
-      const dateText = received
-         ? `Recebido em ${income.receivedDate}`
-         : `Previsto para ${income.expectedDate}`
-
       return (
          <ListItemRowDesktop
             onClick={() => onSelect(income)}
-            variant={received ? 'success' : 'default'}
+            variant="success"
          >
             <ListColDescription>
                {income.description}
             </ListColDescription>
 
             <ListColMuted span={4}>
-               <span className="whitespace-nowrap">
-                  {dateText}
-               </span>
+               <div className="flex flex-col gap-0.5">
+                  {income.expectedDate ? (
+                     <span className="whitespace-nowrap">Previsto para {income.expectedDate}</span>
+                  ) : null}
+                  {income.receivedDate ? (
+                     <span className="whitespace-nowrap">Recebido em {income.receivedDate}</span>
+                  ) : null}
+               </div>
             </ListColMuted>
 
             <ListColValue>
                {numberToCurrency(income.amount)}
             </ListColValue>
             <div className="col-span-2 flex items-center justify-end">
-               <span
-                  className={
-                     received
-                        ? 'whitespace-nowrap font-medium text-foreground'
-                        : 'whitespace-nowrap font-medium text-muted-foreground'
-                  }
-               >
+               <StatusBadge tone={received ? 'success' : 'muted'}>
                   {received ? 'Recebido' : 'Em aberto'}
-               </span>
+               </StatusBadge>
             </div>
          </ListItemRowDesktop>
       )

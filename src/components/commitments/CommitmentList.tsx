@@ -10,6 +10,7 @@ import { ListColDescription } from '@/components/layout/ListColDescription'
 import { ListColMuted } from '@/components/layout/ListColMuted'
 import { ListColValue } from '@/components/layout/ListColValue'
 import { ListColStatus } from '@/components/layout/ListColStatus'
+import { StatusBadge } from '@/components/ui/StatusBadge'
 
 interface Props {
    commitments: Commitment[];
@@ -49,7 +50,7 @@ export const CommitmentList = memo(function CommitmentList({ commitments, onSele
          <ListItemLayout
             onClick={() => onSelect(commitment)}
             variant={variant}
-            className="p-3"
+            className="p-3.5"
          >
             <ListItemHeaderMobile
                title={commitment.description}
@@ -82,17 +83,9 @@ export const CommitmentList = memo(function CommitmentList({ commitments, onSele
                   </div>
                }
                right={
-                  <div className="flex flex-col items-end gap-1">
-                     <span
-                        className={`text-sm font-medium
-                           ${isPaid && 'text-foreground'}
-                           ${isOverdue && 'text-red-800 dark:text-red-300'}
-                           ${!isPaid && !isOverdue && 'text-muted-foreground'}
-                        `}
-                     >
-                        {isPaid ? 'Pago' : isOverdue ? 'Vencido' : 'Em aberto'}
-                     </span>
-                  </div>
+                  <StatusBadge tone={isPaid ? 'success' : isOverdue ? 'danger' : 'warning'}>
+                     {isPaid ? 'Pago' : isOverdue ? 'Vencido' : 'Em aberto'}
+                  </StatusBadge>
                }
             />
          </ListItemLayout>
@@ -128,15 +121,9 @@ export const CommitmentList = memo(function CommitmentList({ commitments, onSele
             </ListColValue>
 
             <ListColStatus>
-               <span
-                  className={`font-medium
-                     ${isPaid && 'text-foreground'}
-                     ${isOverdue && 'text-red-800 dark:text-red-300'}
-                     ${!isPaid && !isOverdue && 'text-muted-foreground'}
-                  `}
-               >
-                  {isPaid ? 'Pago' : isOverdue ? 'Vencido' : 'Aberto'}
-               </span>
+               <StatusBadge tone={isPaid ? 'success' : isOverdue ? 'danger' : 'warning'}>
+                  {isPaid ? 'Pago' : isOverdue ? 'Vencido' : 'Em aberto'}
+               </StatusBadge>
             </ListColStatus>
          </ListItemRowDesktop>
       )

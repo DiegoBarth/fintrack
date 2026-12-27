@@ -65,6 +65,7 @@ export default function AddExpenseModal({ isOpen, onClose }: AddExpenseModalProp
          type="create"
          isLoading={isSaving}
          onSave={handleSubmit(handleSave)}
+         tone="expense"
       >
          <div className="space-y-4">
             {/* Description */}
@@ -78,7 +79,7 @@ export default function AddExpenseModal({ isOpen, onClose }: AddExpenseModalProp
                   placeholder="Ex: Aluguel, Supermercado"
                   autoComplete="off"
                   className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900
-                     dark:text-gray-100 rounded-md p-2"
+                     dark:text-gray-100 rounded-xl px-3 py-2.5"
                   {...register('description')}
                />
             </div>
@@ -97,7 +98,7 @@ export default function AddExpenseModal({ isOpen, onClose }: AddExpenseModalProp
                         aria-required="true"
                         aria-label="Valor do gasto em reais"
                         className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900
-                           dark:text-gray-100 rounded-md p-2"
+                           dark:text-gray-100 rounded-xl px-3 py-2.5"
                         autoComplete="off"
                         value={field.value}
                         onChange={e => field.onChange(formatCurrency(e.target.value))}

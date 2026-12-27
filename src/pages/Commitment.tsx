@@ -10,8 +10,9 @@ import { useCommitment } from '@/hooks/useCommitment';
 import { useDashboard } from '@/hooks/useDashboard';
 import { cardNamesFrom } from '@/utils/cardNames';
 import { Layout } from '@/components/layout/Layout';
+import { ListSummaryCard } from '@/components/layout/ListSummaryCard';
+import { FloatingAddButton } from '@/components/ui/FloatingAddButton';
 import { numberToCurrency } from '@/utils/formatters';
-import { Plus } from 'lucide-react';
 import type { Commitment } from '@/types/Commitment';
 
 const AddCommitmentModal = lazy(() => import('@/components/commitments/AddCommitmentModal'))
@@ -101,33 +102,15 @@ export default function Commitment() {
 
   return (
     <Layout title="Compromissos" onBack={handleBack} showPeriodoFilters headerVariant="commitment">
-      <div className="space-y-4">
-        <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-foreground px-3 py-2 text-sm font-medium text-background"
-            aria-label="Novo compromisso"
-          >
-            <Plus className="h-4 w-4" />
-            Novo compromisso
-          </button>
-        </div>
-
+      <div className="space-y-4 pb-24">
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-border bg-card px-4 py-3.5">
-            <p className="text-xs text-muted-foreground">Total</p>
-            <p className="mt-1 truncate text-lg font-semibold tabular-nums text-foreground">
-              {numberToCurrency(totalAmount)}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-border bg-card px-4 py-3.5">
-            <p className="text-xs text-muted-foreground">A pagar</p>
-            <p className="mt-1 truncate text-lg font-semibold tabular-nums text-foreground">
-              {numberToCurrency(pendingAmount)}
-            </p>
-          </div>
+          <ListSummaryCard label="Total" amount={totalAmount} />
+          <ListSummaryCard
+            label="A pagar"
+            amount={pendingAmount}
+            amountClassName="text-amber-600 dark:text-amber-400"
+            className="border-amber-500/40"
+          />
         </div>
 
         <div className="space-y-3 pb-3 border-b border-border">
@@ -160,6 +143,12 @@ export default function Commitment() {
           showStatementInGroupHeaders={!cardFilter}
         />
       </div>
+
+      <FloatingAddButton
+        label="Novo compromisso"
+        tone="commitment"
+        onClick={() => setModalOpen(true)}
+      />
 
       {modalIsOpen && (
         <Suspense fallback={null}>

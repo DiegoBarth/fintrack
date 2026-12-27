@@ -8,49 +8,32 @@ import { ListItemFooterMobile } from '@/components/layout/ListItemFooterMobile'
 import { ListItemRowDesktop } from '@/components/layout/ListItemRowDesktop'
 import { ListColDescription } from '@/components/layout/ListColDescription'
 import { ListColMuted } from '@/components/layout/ListColMuted'
-import { ListColStatus } from '@/components/layout/ListColStatus'
 import { ListColValue } from '@/components/layout/ListColValue'
+import { StatusBadge } from '@/components/ui/StatusBadge'
 
 interface Props {
   expenses: Expense[]
   onSelect: (expense: Expense) => void
 }
 
-/**
- * Expense list with performance optimizations.
- * * Applied Optimizations:
- * - React.memo: Prevents unnecessary re-renders when props remain unchanged.
- * - useCallback: Memoizes render functions to avoid recreation.
- * - keyExtractor: Uses stable rowIndex to optimize reconciliation.
- */
 export const ExpenseList = memo(function ExpenseList({ expenses, onSelect }: Props) {
-  // Memoizes mobile render function to prevent recreation on every render
   const renderMobileItem = useCallback((expense: Expense) => (
     <ListItemLayout
       onClick={() => onSelect(expense)}
-      className="p-3"
+      className="border-l-[3px] border-l-rose-500 p-3.5"
     >
       <ListItemHeaderMobile
         title={expense.description}
-        right={
-          <span className="font-medium tabular-nums text-foreground">
-            {numberToCurrency(expense.amount)}
-          </span>
-        }
+        right={numberToCurrency(expense.amount)}
       />
 
       <ListItemFooterMobile
         left={<span>Pago em {expense.paymentDate}</span>}
-        right={
-          <span className="font-medium">
-            {expense.category}
-          </span>
-        }
+        right={<StatusBadge>{expense.category}</StatusBadge>}
       />
     </ListItemLayout>
   ), [onSelect])
 
-  // Memoizes desktop render function to prevent recreation on every render
   const renderDesktopItem = useCallback((expense: Expense) => (
     <ListItemRowDesktop
       onClick={() => onSelect(expense)}
@@ -59,7 +42,7 @@ export const ExpenseList = memo(function ExpenseList({ expenses, onSelect }: Pro
         {expense.description}
       </ListColDescription>
       <ListColMuted span={3}>
-        {expense.category ?? '-'}
+        <StatusBadge>{expense.category ?? '-'}</StatusBadge>
       </ListColMuted>
 
       <ListColMuted span={3}>
@@ -67,11 +50,8 @@ export const ExpenseList = memo(function ExpenseList({ expenses, onSelect }: Pro
       </ListColMuted>
 
       <ListColValue>
-        <span className="font-medium tabular-nums text-foreground">
-          {numberToCurrency(expense.amount)}
-        </span>
+        {numberToCurrency(expense.amount)}
       </ListColValue>
-
     </ListItemRowDesktop>
   ), [onSelect])
 

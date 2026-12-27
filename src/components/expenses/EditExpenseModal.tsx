@@ -70,6 +70,7 @@ export default function EditExpenseModal({ isOpen, expense, onClose }: EditExpen
             }
             onSave={handleUpdate}
             onDelete={handleDelete}
+            tone="expense"
          >
             <div>
                <div className="-mt-4 flex items-center justify-between bg-muted/30 p-3 rounded-lg border border-dashed text-xs text-muted-foreground">
@@ -86,7 +87,7 @@ export default function EditExpenseModal({ isOpen, expense, onClose }: EditExpen
                      id="edit-expense-amount"
                      aria-label="Valor do gasto em reais"
                      className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900
-                     dark:text-gray-100 rounded-md p-2 focus:ring-2"
+                     dark:text-gray-100 rounded-xl px-3 py-2.5 focus:ring-2"
                      value={amount}
                      onChange={e => setAmount(formatCurrency(e.target.value))}
                   />

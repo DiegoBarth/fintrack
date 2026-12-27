@@ -87,6 +87,7 @@ export default function EditIncomeModal({ isOpen, income, onClose }: EditIncomeM
             loadingText={(isSaving ? 'Salvando...' : 'Excluindo...')}
             onSave={handleUpdate}
             onDelete={handleDelete}
+            tone="income"
          >
             <div className="space-y-4">
                {/* Amount Field */}
@@ -98,7 +99,7 @@ export default function EditIncomeModal({ isOpen, income, onClose }: EditIncomeM
                      id="edit-income-amount"
                      aria-label="Valor da receita em reais"
                      className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900
-                        dark:text-gray-100 rounded-md p-2 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                        dark:text-gray-100 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
                      value={amount}
                      onChange={e => setAmount(formatCurrency(e.target.value))}
                   />

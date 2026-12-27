@@ -133,6 +133,7 @@ export default function AddCommitmentModal({ isOpen, onClose }: AddCommitmentMod
          isLoading={isSaving}
          loadingText="Salvando..."
          onSave={handleSubmit(handleSave)}
+         tone="commitment"
       >
          <div className="space-y-4">
             <div className="grid grid-cols-1 gap-4">
@@ -144,7 +145,7 @@ export default function AddCommitmentModal({ isOpen, onClose }: AddCommitmentMod
                      aria-required="true"
                      autoComplete="off"
                      className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900
-                        dark:text-gray-100 rounded-md p-2"
+                        dark:text-gray-100 rounded-xl px-3 py-2.5"
                      placeholder="Ex: Aluguel, Parcela Notebook"
                      {...register('description')}
                   />
@@ -205,7 +206,7 @@ export default function AddCommitmentModal({ isOpen, onClose }: AddCommitmentMod
                                  aria-required="true"
                                  autoComplete="off"
                                  className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900
-                                    dark:text-gray-100 rounded-md p-2"
+                                    dark:text-gray-100 rounded-xl px-3 py-2.5"
                                  value={field.value}
                                  onChange={e => field.onChange(formatCurrency(e.target.value))}
                               />
@@ -228,7 +229,7 @@ export default function AddCommitmentModal({ isOpen, onClose }: AddCommitmentMod
                               pattern="[0-9]*"
                               inputMode="numeric"
                               className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900
-                              dark:text-gray-100 rounded-md p-2"
+                              dark:text-gray-100 rounded-xl px-3 py-2.5"
                               {...register('months', {
                                  valueAsNumber: true,
                                  validate: value => value !== undefined && Number.isInteger(value) && value > 0 && value <= 12
@@ -315,7 +316,7 @@ export default function AddCommitmentModal({ isOpen, onClose }: AddCommitmentMod
                                  aria-required="true"
                                  autoComplete="off"
                                  className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900
-                                    dark:text-gray-100 rounded-md p-2"
+                                    dark:text-gray-100 rounded-xl px-3 py-2.5"
                                  value={field.value}
                                  onChange={e => field.onChange(formatCurrency(e.target.value))}
                               />
@@ -333,7 +334,7 @@ export default function AddCommitmentModal({ isOpen, onClose }: AddCommitmentMod
                            aria-label="Total de parcelas do compromisso"
                            type="number"
                            className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900
-                              dark:text-gray-100 rounded-md p-2"
+                              dark:text-gray-100 rounded-xl px-3 py-2.5"
                            {...register('totalInstallments')}
                         />
                      </div>

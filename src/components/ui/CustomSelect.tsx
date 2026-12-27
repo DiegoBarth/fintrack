@@ -26,7 +26,8 @@ export function CustomSelect({ value, onChange, options, label, id, placeholder 
    const [highlightedIndex, setHighlightedIndex] = useState(-1);
 
    const containerRef = useRef<HTMLDivElement>(null);
-   const selectedItemRef = useRef<HTMLDivElement>(null);
+   const listboxRef = useRef<HTMLDivElement>(null);
+   const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
    const listboxId = id ? `${id}-listbox` : 'select-listbox';
 
    // Update floating menu position based on the trigger button's coordinates
@@ -46,18 +47,23 @@ export function CustomSelect({ value, onChange, options, label, id, placeholder 
       }
    }, [isOpen, value, options]);
 
-   // Auto-scroll to the selected item when the menu opens
+   // Keep the highlighted option visible while navigating with the keyboard
    useEffect(() => {
-      if (isOpen && selectedItemRef.current) {
-         const timer = setTimeout(() => {
-            selectedItemRef.current?.scrollIntoView({
-               block: 'center',
-               behavior: 'auto'
-            });
-         }, 10);
-         return () => clearTimeout(timer);
+      if (!isOpen || highlightedIndex < 0) return;
+
+      const listbox = listboxRef.current;
+      const option = optionRefs.current[highlightedIndex];
+      if (!listbox || !option) return;
+
+      const listRect = listbox.getBoundingClientRect();
+      const optionRect = option.getBoundingClientRect();
+
+      if (optionRect.top < listRect.top) {
+         listbox.scrollTop -= listRect.top - optionRect.top;
+      } else if (optionRect.bottom > listRect.bottom) {
+         listbox.scrollTop += optionRect.bottom - listRect.bottom;
       }
-   }, [isOpen]);
+   }, [isOpen, highlightedIndex]);
 
    // Close menu when clicking outside the component
    useEffect(() => {
@@ -84,6 +90,7 @@ export function CustomSelect({ value, onChange, options, label, id, placeholder 
     * - ↑ (ArrowUp): Moves to the previous option
     * - Enter: Selects the highlighted option
     * - Escape: Closes the dropdown without selecting
+    * - Tab: Closes the dropdown and moves focus
     * - Home: Moves to the first option
     * - End: Moves to the last option
     */
@@ -94,6 +101,11 @@ export function CustomSelect({ value, onChange, options, label, id, placeholder 
             e.preventDefault();
             setIsOpen(true);
          }
+         return;
+      }
+
+      if (e.key === 'Tab') {
+         setIsOpen(false);
          return;
       }
 
@@ -138,6 +150,7 @@ export function CustomSelect({ value, onChange, options, label, id, placeholder 
             id={id}
             onClick={() => setIsOpen(!isOpen)}
             onKeyDown={handleKeyDown}
+            onBlur={() => setIsOpen(false)}
             aria-haspopup="listbox"
             aria-expanded={isOpen}
             aria-labelledby={label ? `${id}-label` : undefined}
@@ -166,10 +179,11 @@ export function CustomSelect({ value, onChange, options, label, id, placeholder 
                className="overflow-hidden rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-2xl animate-in fade-in zoom-in-95"
             >
                <div
+                  ref={listboxRef}
                   id={listboxId}
                   role="listbox"
                   aria-label={label || 'Opções'}
-                  className="max-h-60 overflow-y-auto p-1 scroll-smooth dark:bg-gray-700 custom-scrollbar"
+                  className="max-h-60 overflow-y-auto overscroll-contain p-1 dark:bg-gray-700 custom-scrollbar"
                >
                   {options.map((option, index) => {
                      const isSelected = value === option;
@@ -180,7 +194,9 @@ export function CustomSelect({ value, onChange, options, label, id, placeholder 
                            id={`${listboxId}-option-${index}`}
                            role="option"
                            aria-selected={isSelected}
-                           ref={isSelected ? selectedItemRef : null}
+                           ref={(element) => {
+                              optionRefs.current[index] = element;
+                           }}
                            onMouseDown={(e) => {
                               e.preventDefault();
                               e.stopPropagation();

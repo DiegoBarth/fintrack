@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { cn } from '@/lib/utils'
 
 interface ConfirmModalProps {
@@ -24,6 +25,7 @@ export function ConfirmModal({
 }: ConfirmModalProps) {
    const [isSubmitting, setIsSubmitting] = useState(false)
    const trapRef = useFocusTrap(isOpen)
+   useBodyScrollLock(isOpen)
    const busy = loading || isSubmitting
 
    const handleConfirm = async () => {
@@ -49,7 +51,7 @@ export function ConfirmModal({
 
    return (
       <div
-         className="fixed inset-0 z-[60] flex justify-center items-end md:items-center"
+         className="fixed inset-0 z-[60] flex justify-center items-end overscroll-none md:items-center"
          role="dialog"
          aria-modal="true"
          aria-labelledby="confirm-modal-title"

@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { askGeminiAdvisor } from '@/api/endpoints/home';
 import { Button } from '@/components/ui/Button';
 import { Loader2, Send, X, RefreshCw, Sparkles } from 'lucide-react';
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -18,15 +19,7 @@ export default function GeminiAdvisor() {
   const [lastUserMessage, setLastUserMessage] = useState<string>('');
 
   const chatEndRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => { document.body.style.overflow = 'unset'; };
-  }, [isOpen]);
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -84,7 +77,7 @@ export default function GeminiAdvisor() {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4 bg-black/40">
+        <div className="fixed inset-0 z-50 flex items-end justify-center overscroll-none p-0 sm:items-center sm:p-4 bg-black/40">
           <div
             className="flex h-[80vh] max-h-[600px] w-full max-w-lg flex-col overflow-hidden border border-border bg-card"
             role="dialog"
@@ -105,7 +98,7 @@ export default function GeminiAdvisor() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar relative">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3 custom-scrollbar relative">
               {messages.length === 0 && (
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
                   <p className="text-sm text-foreground">Pergunte sobre o que ainda cabe neste mês.</p>

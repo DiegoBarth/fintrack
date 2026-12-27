@@ -1,6 +1,7 @@
 import { numberToCurrency } from '@/utils/formatters'
 import { Button } from '@/components/ui/Button'
 import { Wallet } from 'lucide-react'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 
 interface Props {
    isOpen: boolean
@@ -23,10 +24,12 @@ export function PayCardAlertModal({
    onClose,
    onPay,
 }: Props) {
+   useBodyScrollLock(isOpen)
+
    if (!isOpen) return null
 
    return (
-      <div className="fixed inset-0 z-[70] flex justify-center items-end md:items-center p-0 md:p-4">
+      <div className="fixed inset-0 z-[70] flex justify-center items-end overscroll-none md:items-center p-0 md:p-4">
          <div
             className="absolute inset-0 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200"
             onClick={onClose}

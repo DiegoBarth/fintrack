@@ -1,6 +1,45 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { CustomSelect } from '@/components/ui/CustomSelect'
+
+function mockSelectLayout() {
+  const original = HTMLElement.prototype.getBoundingClientRect
+
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    if (this.getAttribute('role') === 'listbox') {
+      return {
+        top: 0,
+        bottom: 100,
+        left: 0,
+        right: 100,
+        width: 100,
+        height: 100,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      }
+    }
+
+    if (this.getAttribute('role') === 'option') {
+      const index = Number(this.id.split('-option-')[1])
+      const scrollTop = this.parentElement?.scrollTop ?? 0
+      const top = index * 32 - scrollTop
+      return {
+        top,
+        bottom: top + 32,
+        left: 0,
+        right: 100,
+        width: 100,
+        height: 32,
+        x: 0,
+        y: top,
+        toJSON: () => ({}),
+      }
+    }
+
+    return original.call(this)
+  })
+}
 
 describe('CustomSelect', () => {
   const mockOnChange = vi.fn()
@@ -8,6 +47,10 @@ describe('CustomSelect', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
   })
 
   it('should render with placeholder when there is no value', () => {
@@ -319,6 +362,44 @@ describe('CustomSelect', () => {
     expect(button).toHaveAttribute('aria-expanded', 'false')
   })
 
+  it('should close the options when leaving the field with Tab', () => {
+    render(
+      <CustomSelect
+        value=""
+        onChange={mockOnChange}
+        options={options}
+      />
+    )
+
+    const button = screen.getByRole('button')
+    fireEvent.click(button)
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+
+    fireEvent.keyDown(button, { key: 'Tab' })
+
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(mockOnChange).not.toHaveBeenCalled()
+  })
+
+  it('should close the options when the field loses focus', () => {
+    render(
+      <CustomSelect
+        value=""
+        onChange={mockOnChange}
+        options={options}
+      />
+    )
+
+    const button = screen.getByRole('button')
+    fireEvent.click(button)
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+
+    fireEvent.blur(button)
+
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(mockOnChange).not.toHaveBeenCalled()
+  })
+
   it('should close with Escape without selecting', () => {
     render(
       <CustomSelect
@@ -479,29 +560,62 @@ describe('CustomSelect', () => {
   })
 
   it('should scroll to the selected item when the dropdown opens', async () => {
-    const scrollIntoViewMock = vi.fn();
-    window.HTMLElement.prototype.scrollIntoView = scrollIntoViewMock;
+    mockSelectLayout()
+    const manyOptions = Array.from({ length: 12 }, (_, index) => `Option ${index + 1}`)
 
     render(
       <CustomSelect
-        value="Option 2"
+        value="Option 12"
         onChange={mockOnChange}
-        options={options}
+        options={manyOptions}
+        id="test"
       />
-    );
+    )
 
-    const button = screen.getByRole('button');
-
-    fireEvent.click(button);
+    fireEvent.click(screen.getByRole('button'))
 
     await waitFor(() => {
-      expect(scrollIntoViewMock).toHaveBeenCalledWith({
-        block: 'center',
-        behavior: 'auto'
-      });
-    }, { timeout: 100 });
+      expect(screen.getByRole('listbox').scrollTop).toBeGreaterThan(0)
+    })
+  })
 
-    vi.restoreAllMocks();
+  it('should keep the highlighted option visible when navigating with the keyboard', async () => {
+    mockSelectLayout()
+    const manyOptions = Array.from({ length: 12 }, (_, index) => `Option ${index + 1}`)
+
+    render(
+      <CustomSelect
+        value=""
+        onChange={mockOnChange}
+        options={manyOptions}
+        id="test"
+      />
+    )
+
+    const button = screen.getByRole('button')
+    fireEvent.click(button)
+
+    for (let index = 0; index < manyOptions.length; index += 1) {
+      fireEvent.keyDown(button, { key: 'ArrowDown' })
+    }
+
+    const listbox = screen.getByRole('listbox')
+
+    await waitFor(() => {
+      expect(button).toHaveAttribute('aria-activedescendant', 'test-listbox-option-11')
+      expect(listbox.scrollTop).toBeGreaterThan(0)
+    })
+
+    const scrolledDown = listbox.scrollTop
+
+    for (let index = 0; index < 8; index += 1) {
+      fireEvent.keyDown(button, { key: 'ArrowUp' })
+    }
+
+    await waitFor(() => {
+      expect(button).toHaveAttribute('aria-activedescendant', 'test-listbox-option-3')
+      expect(listbox.scrollTop).toBeLessThan(scrolledDown)
+    })
   })
 
   it('should not close when clicking inside the container', () => {

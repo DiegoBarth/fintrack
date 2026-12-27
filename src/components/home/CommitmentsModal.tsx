@@ -3,6 +3,7 @@ import { X, Calendar, CheckCircle, Wallet } from 'lucide-react'
 import type { Commitment } from '@/types/Commitment'
 import type { AlertItem } from '@/types/AlertItem'
 import { numberToCurrency } from '@/utils/formatters'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 
 interface CommitmentModalProps {
    isOpen: boolean
@@ -31,6 +32,7 @@ export function AlertsModal({
    onSelect,
 }: AlertsModalProps) {
    const [list, setList] = useState<AlertItem[]>([])
+   useBodyScrollLock(isOpen)
 
    useEffect(() => {
       if (isOpen) {
@@ -41,7 +43,7 @@ export function AlertsModal({
    if (!isOpen) return null
 
    return (
-      <div className="fixed inset-0 z-[60] flex justify-center items-end md:items-center p-0 md:p-4">
+      <div className="fixed inset-0 z-[60] flex justify-center items-end overscroll-none md:items-center p-0 md:p-4">
          <div
             className="absolute inset-0 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200"
             onClick={onClose}
@@ -72,7 +74,7 @@ export function AlertsModal({
                </button>
             </div>
 
-            <div className="overflow-y-auto p-4 md:max-h-[400px] ">
+            <div className="overflow-y-auto overscroll-contain p-4 md:max-h-[400px] ">
                {list.length > 0 ? (
                   <ul className="space-y-3 ">
                      {list.map((item) =>
@@ -187,6 +189,7 @@ export default function CommitmentModal({
    onSelect,
 }: CommitmentModalProps) {
    const [list, setList] = useState<Commitment[]>([])
+   useBodyScrollLock(isOpen)
 
    useEffect(() => {
       if (isOpen) {
@@ -197,7 +200,7 @@ export default function CommitmentModal({
    if (!isOpen) return null
 
    return (
-      <div className="fixed inset-0 z-[60] flex justify-center items-end md:items-center p-0 md:p-4">
+      <div className="fixed inset-0 z-[60] flex justify-center items-end overscroll-none md:items-center p-0 md:p-4">
          <div
             className="absolute inset-0 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200"
             onClick={onClose}
@@ -230,7 +233,7 @@ export default function CommitmentModal({
             </div>
 
             {/* Scrollable Content */}
-            <div className="overflow-y-auto p-4 md:max-h-[400px] ">
+            <div className="overflow-y-auto overscroll-contain p-4 md:max-h-[400px] ">
                {list.length > 0 ? (
                   <ul className="space-y-3 ">
                      {list.map(item => (

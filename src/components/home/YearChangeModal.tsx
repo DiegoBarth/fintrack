@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 
 interface YearChangeModalProps {
   isOpen: boolean
@@ -24,6 +25,7 @@ export function YearChangeModal({
 }: YearChangeModalProps) {
   const [choosingYear, setChoosingYear] = useState(false)
   const trapRef = useFocusTrap(isOpen)
+  useBodyScrollLock(isOpen)
 
   function closeModal() {
     setChoosingYear(false)
@@ -58,7 +60,7 @@ export function YearChangeModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-end justify-center md:items-center"
+      className="fixed inset-0 z-[60] flex items-end justify-center overscroll-none md:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="year-change-title"
@@ -84,7 +86,7 @@ export function YearChangeModal({
         </div>
 
         {choosingYear ? (
-          <div className="grid max-h-64 grid-cols-3 gap-2 overflow-y-auto px-4 py-4">
+          <div className="grid max-h-64 grid-cols-3 gap-2 overflow-y-auto overscroll-contain px-4 py-4">
             {years.map((year) => (
               <button
                 key={year}

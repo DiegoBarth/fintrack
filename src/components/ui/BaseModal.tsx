@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 
 interface BaseModalProps {
    isOpen: boolean
@@ -43,6 +44,7 @@ export function BaseModal({
    tone,
 }: BaseModalProps) {
    const trapRef = useFocusTrap(isOpen)
+   useBodyScrollLock(isOpen)
 
    // Closes modal with Escape key (a11y)
    useEffect(() => {
@@ -62,7 +64,7 @@ export function BaseModal({
 
    return (
       <div
-         className="fixed inset-0 z-50 flex justify-center items-end md:items-center"
+         className="fixed inset-0 z-50 flex justify-center items-end overscroll-none md:items-center"
          role="dialog"
          aria-modal="true"
          aria-labelledby={title ? 'modal-titulo' : undefined}
@@ -95,7 +97,7 @@ export function BaseModal({
             )}
 
             {/* Scrollable Content Area */}
-            <div className="px-6 pb-6 pt-4 overflow-y-auto flex-1">{children}</div>
+            <div className="px-6 pb-6 pt-4 overflow-y-auto overscroll-contain flex-1">{children}</div>
             {/* Smart Footer Actions */}
             <div className="flex gap-2 p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/30 flex-shrink-0">
                <button

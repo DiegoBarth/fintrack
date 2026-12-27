@@ -1,0 +1,1 @@
+import{n as e}from"./react-query-Bs2h8zdQ.js";import{t}from"./dashboardQuery-Cq4wufsh.js";function n(n,r){let{data:i,isLoading:a,isError:o}=e(t(n,r));return{dashboard:i??{monthlyBalance:[],topCategories:[],cardsSummary:[]},isLoading:a,isError:o}}export{n as t};
